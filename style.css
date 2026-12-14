@@ -6,3 +6,33 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.cta,.next,.foot a{display:none}.wrap{padding-inline:0}.case-section{break-inside:avoid}}
 .shop{padding:14px 20px;width:60%;max-width:200px;transform:rotate(-4deg);background:#fffefb;box-shadow:4px 6px 0 #a5b6b9}.shop small{font:12px var(--mono);letter-spacing:.07em}.shop div{display:flex;gap:5px;margin-block:7px}.shop b{border:1px solid #91a0a4;padding:1px 10px;font:13px/1.7 var(--mono)}.shop b:nth-child(2),.shop strong{background:#233741;color:#fff}.shop strong{display:block;text-align:center;font:13px/2 Arial,sans-serif}
+
+.testing-projects {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 3px;
+  padding: clamp(22px, 3.5vw, 50px);
+}
+.testing-projects h2 {
+  font: 0.88rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f6ae7d;
+}
+.testing-projects dl { margin: 20px 0 0; }
+.testing-projects dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-top: 1px solid #485562;
+  padding-block: 12px;
+}
+.testing-projects dl > div:last-child { padding-bottom: 0; }
+.testing-projects dt { font: clamp(1.5rem, 2.3vw, 2.3rem)/1.25 Georgia, serif; }
+.testing-projects dd { margin: 0; font: 0.9rem/1.5 var(--mono); color: #e2e5e7; }
+@media print {
+  .testing-projects { background: transparent; color: var(--ink); }
+  .testing-projects h2, .testing-projects dd { color: var(--ink); }
+}
