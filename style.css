@@ -115,3 +115,31 @@ nav a[download] { border: 1px solid #aaa0ae; border-radius: 30px; padding: 7px 1
 @media (max-width: 500px) {
   .case-intro h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
 }
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.4rem;
+}
+.profile-facts dt { color: var(--plum); font: .85rem/1.4 var(--mono); margin-bottom: .3rem; }
+.profile-facts dd { font-weight: 600; }
+.case-facts { padding-bottom: 2rem; }
+.roles dd + dd { margin-top: .4rem; max-width: 55ch; color: var(--ink); }
+.recognition { border-top: 1px solid var(--rule); padding-block: clamp(32px, 4.5vw, 66px); }
+.recognition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: 1.5rem; }
+.recognition-grid article { padding: clamp(20px, 2.4vw, 32px); background: #efedf0; border-radius: 12px; }
+.recognition-grid .category { margin: 0 0 .8rem; }
+.recognition-grid h3 { font-size: clamp(1.65rem, 2.25vw, 2.4rem); }
+.recognition-grid h3 + p, .recognition-grid ul { margin-block: .85rem; }
+.recognition-grid ul { padding-left: 1.25em; }
+.results { border-collapse: collapse; width: 100%; margin-block: 1.2rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.results caption { text-align: left; color: var(--plum); font: .85rem/1.4 var(--mono); margin-bottom: .5rem; }
+.results th, .results td { border-bottom: 1px solid var(--rule); padding: .6rem .3rem; text-align: right; }
+.results th:first-child { text-align: left; }
+.results thead { background: #efedf0; }
+@media (max-width: 720px) {
+  .recognition-grid, .profile-facts { grid-template-columns: 1fr; }
+  .profile-facts > div { display: grid; grid-template-columns: minmax(7rem, .8fr) 1.3fr; gap: .75rem; }
+}
