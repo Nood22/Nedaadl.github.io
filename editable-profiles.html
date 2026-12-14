@@ -1,22 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14212f"><title>Controllable movie recommendations · NoodStyle</title><meta name="description" content="How Neda Adl prototyped language- and genre-based preference editing, designed a usability study, and evaluated recommendation quality on MovieLens."><link rel="stylesheet" href="style.css"></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="nav wrap"><a class="brand" href="index.html" aria-label="NoodStyle portfolio home"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>NoodStyle</a><nav aria-label="Main navigation"><a href="index.html#development">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="NedaAdlResume.pdf" download>Résumé (PDF)</a></nav></div></header>
-<main class="wrap case" id="main"><a class="back-link" href="index.html#development">All selected work</a><div class="case-intro"><span class="micro">Recommender systems &amp; UX</span>
-<h1>Controllable movie recommendations</h1>
-<p>How can viewers correct a recommender’s understanding of their taste? My MSc project compares two ways to edit preferences and examines how well different ranking models recover movies people liked.</p><a class="cta" href="https://github.com/Nood22/Movie_Recommender">View source on GitHub</a></div><dl class="profile-facts case-facts" aria-label="Project details">
-  <div><dt>My role</dt><dd>Graduate researcher, HEC Montréal</dd></div>
-  <div><dt>What I built</dt><dd>Preference editors and API integration</dd></div>
-  <div><dt>Evaluation</dt><dd>Offline benchmarking and usability study design</dd></div>
-</dl><section class="case-section"><h2>Two ways to edit preferences</h2><p>In TEARS, viewers can read a profile built from their ratings and rewrite it in their own words. In GERS, they adjust their preferences through genres. I designed a within-subjects study in which each participant would try both interfaces. The plan pairs editing tasks with questionnaires and interviews to learn which changes people can make and how much control they feel.</p></section><section class="case-section"><h2>One shared profile</h2><p>The displayed text is also the text encoded by the recommender. When someone revises a preference, the updated wording goes directly to the ranking model. A sparse viewing history yields a tentative description, and explicit dislikes stay visible.</p></section><section class="case-section"><h2>Refresh reliability</h2><p>Testing traced inconsistent results on refresh to changes in generated wording. Reusing the validated profile when a viewer’s evidence stays the same preserves the model input. An edit supplies a fresh input for the next ranking.</p></section><section class="case-section" id="ranking-evaluation">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f7">
+  <title>Controllable movie recommendations · Neda Adl</title>
+  <meta name="description" content="Two preference editors, a reliability fix and an offline ranking evaluation for an AI movie recommender.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nav wrap">
+      <a class="brand" href="index.html" aria-label="Neda Adl, home"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>Neda Adl</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#development">Work</a>
+        <a href="index.html#about">Experience</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="resume" href="NedaAdlResume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap case" id="main">
+  <a class="back-link" href="index.html#development">All selected work</a>
+  <div class="case-intro">
+    <span class="micro">Recommender systems &amp; UX · MSc research</span>
+    <h1>Controllable movie <em>recommendations</em></h1>
+    <p>A viewer likes thoughtful dramas. How can they tell a movie recommender what “thoughtful” means to them? I built two interfaces to explore what people can express with words and with genre controls.</p>
+    <a class="cta" href="https://github.com/Nood22/Movie_Recommender">View source on GitHub</a>
+  </div>
+  <dl class="profile-facts" aria-label="Project details">
+    <div><dt>My role</dt><dd>Graduate researcher, HEC Montréal</dd></div>
+    <div><dt>Implementation</dt><dd>Python, LLM APIs, React and FastAPI</dd></div>
+    <div><dt>Methods</dt><dd>Offline evaluation and usability study design</dd></div>
+  </dl>
+  <section class="case-section">
+    <h2>Two ways to edit preferences</h2>
+    <div><p>I used rating histories to generate short descriptions of movie preferences, validated the summaries and connected each interface to its recommendation API.</p>
+    <p>In TEARS, a viewer can rewrite an entire sentence. In GERS, the viewer can increase or decrease the weight of a genre or remove it altogether.</p></div>
+  </section>
+  <div class="examples">
+    <figure><img src="assets/tears.png" alt="A viewer’s summary says I enjoy thoughtful dramas."><figcaption>TEARS · Natural-language editing</figcaption></figure>
+    <figure><img src="assets/gers.png" alt="Controls to raise, lower or remove each genre weight."><figcaption>GERS · Genre controls</figcaption></figure>
+  </div>
+  <section class="case-section">
+    <h2>What changed on refresh?</h2>
+    <div><p>Two requests with the same movie rating returned different lists. Replaying the same profile through the model produced identical scores. The difference came from the language model rephrasing the profile on refresh.</p>
+    <p>I reused the validated wording for the same viewer and input. An explicit edit still goes directly to the ranking model. This gives each viewer a stable starting point for comparing the effect of a change.</p></div>
+  </section>
+  <section class="case-section" id="ranking-evaluation">
   <h2>Evaluating the rankings</h2>
-  <div><p>In a separate offline test on MovieLens, I held out each viewer’s latest positive rating and checked whether the model placed that movie in their top ten. Movies already in the input history were excluded.</p>
+  <div><p>In a separate offline test on MovieLens, I set aside each viewer’s last rating of four stars or higher. Recall@10 measures how often the model put that movie in the top ten. Movies already in the input history were excluded.</p>
   <p>Across 4,820 test users, EASE placed the held-out movie in the top ten more often than item–item collaborative filtering. It also recommended a larger share of the catalog, while average genre diversity fell from 0.7758 to 0.7512.</p>
   <table class="results"><caption>Offline results on MovieLens 1M</caption>
     <thead><tr><th scope="col">Model</th><th scope="col">Recall@10</th><th scope="col">Catalog coverage</th></tr></thead>
     <tbody><tr><th scope="row">Item–item CF</th><td>5.98%</td><td>8.72%</td></tr>
     <tr><th scope="row">EASE</th><td>10.46%</td><td>21.42%</td></tr></tbody>
   </table>
-  <p>A separate validation run favored a zero diversity penalty. I kept EASE as the relevance baseline for this evaluation.</p></div>
+  <p>A separate validation run favored a zero diversity penalty. I kept EASE as the baseline. The planned usability study addresses a different question — whether people can make the system respond to their edits.</p></div>
 </section>
-<a class="next" href="product-page.html">Next project · Shopify-style product page</a></main>
-<footer class="foot wrap"><small>NoodStyle &nbsp;/&nbsp; Professional portfolio</small><a href="#top">Back to top</a></footer></body></html>
+
+  <section class="case-section">
+    <h2>Usability study design</h2>
+    <p>I designed a within-subjects study in which each participant would try both editors. The planned tasks, questionnaires and interviews will examine which preferences people can express, how they interpret a changed list and how much control they feel.</p>
+  </section>
+  <a class="next" href="product-page.html">Next project · Shopify-style product page</a>
+</main>
+  <footer class="foot wrap">
+    <small>Neda Adl · Montréal, Québec</small>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

@@ -1,44 +1,92 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14212f"><title>Neda Adl · AI &amp; UX Researcher</title><meta name="description" content="Neda Adl is a Montréal-based AI and UX researcher. Explore her recommender-system prototypes, usability research, professional experience, and résumé."><link rel="stylesheet" href="style.css"></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="nav wrap"><a class="brand" href="index.html" aria-label="NoodStyle portfolio home"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>NoodStyle</a><nav aria-label="Main navigation"><a href="index.html#development">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="NedaAdlResume.pdf" download>Résumé (PDF)</a></nav></div></header>
-<main class="wrap" id="main">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f7">
+  <title>AI &amp; UX Researcher · Neda Adl</title>
+  <meta name="description" content="Neda Adl’s portfolio of AI and UX research at HEC Montréal and Mila, usability testing, and interface development.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nav wrap">
+      <a class="brand" href="index.html" aria-label="Neda Adl, home"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>Neda Adl</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#development">Work</a>
+        <a href="index.html#about">Experience</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="resume" href="NedaAdlResume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
   <section class="hero" aria-labelledby="intro">
     <div class="introduction">
-      <p class="eyebrow">AI &amp; UX researcher · Montréal</p>
-      <h1 id="intro">Neda <em>Adl.</em></h1>
-      <p class="lead">I build AI interfaces people can question and correct.</p>
-      <p class="intro-detail">In my MSc research at HEC Montréal, I built two ways for viewers to change their movie recommendations: rewrite a taste profile or adjust genres. I design studies to understand which controls people can use and why.</p>
-      <div class="actions"><a class="cta" href="#development">Explore my work</a><a class="quiet" href="NedaAdlResume.pdf" download>Download résumé (PDF)</a></div>
+      <p class="eyebrow">Montréal, Québec</p>
+      <h1 id="intro">AI <em>&amp;</em> UX researcher</h1>
+      <p class="lead">I build and test ways for people to steer AI recommendations.</p>
+      <p class="intro-detail">I’m Neda Adl, an MSc researcher at HEC Montréal and Mila. My work combines usability studies, Python prototypes and language models.</p>
+      <div class="actions">
+        <a class="cta" href="#development">Explore my work</a>
+        <a class="quiet" href="mailto:neda@mila.quebec">Email me</a>
+        <a class="quiet" href="https://www.linkedin.com/in/nedaadl/">LinkedIn</a>
+      </div>
     </div>
-    <figure class="portrait-panel">
-      <img class="portrait" src="assets/neda-adl.webp" width="460" height="460" alt="Portrait of Neda Adl">
-    </figure>
+    <div class="feature">
+      <fieldset class="switcher">
+        <legend>How would you describe your taste in films?</legend>
+        <input type="radio" name="editor" id="words" checked>
+        <label for="words">In words</label>
+        <input type="radio" name="editor" id="genres">
+        <label for="genres">By genre</label>
+        <figure class="words-panel">
+          <img src="assets/tears.png" width="541" height="178" alt="TEARS summary field containing “I enjoy thoughtful dramas.”">
+          <figcaption>TEARS · Edit a written profile</figcaption>
+        </figure>
+        <figure class="genres-panel">
+          <img src="assets/gers.png" width="496" height="178" alt="GERS preference controls with drama weighted three times as strongly as action.">
+          <figcaption>GERS · Adjust genre weights</figcaption>
+        </figure>
+      </fieldset>
+    </div>
   </section>
-  <dl class="profile-facts" aria-label="Professional profile">
-    <div><dt>Research affiliation</dt><dd><a href="https://mila.quebec/en/directory/neda-adl">Mila · HEC Montréal</a></dd></div>
-    <div><dt>Methods</dt><dd>Usability testing &amp; experimental design</dd></div>
-    <div><dt>Technical practice</dt><dd>Python, LLM APIs &amp; prototyping</dd></div>
-  </dl>
+  <nav class="summary" aria-label="Selected highlights">
+    <a href="editable-profiles.html#ranking-evaluation"><strong>4,820</strong><span>MovieLens users in an offline evaluation</span></a>
+    <a href="#work"><strong>5</strong><span>Website usability testing projects</span></a>
+    <a href="#recognition"><strong>Finalist</strong><span>Mila Speed Science 2026</span></a>
+  </nav>
   <section class="work" id="development" aria-labelledby="work-title">
-    <h2 id="work-title">Selected <em>work.</em></h2>
+    <h2 id="work-title">Selected <em>work</em></h2>
     <div class="cards">
       <a class="card" href="editable-profiles.html">
-        <div class="thumb t-refresh" aria-hidden="true"><div class="note"><small>EXAMPLE TASTE PROFILE</small>I prefer <mark>animated family films</mark>.</div></div>
-        <span class="category">Recommender systems · MSc research</span>
+        <div class="thumb t-refresh" aria-hidden="true">
+          <div class="plot">
+            <span>Top-ten recall · MovieLens 1M</span>
+            <div>Item–item CF <strong>5.98%</strong></div><i></i>
+            <div>EASE <strong>10.46%</strong></div><i></i>
+          </div>
+        </div>
+        <span class="category">Human–AI interaction · MSc thesis</span>
         <h3>Controllable movie recommendations</h3>
-        <p>I connected two preference editors to recommendation APIs and compared ranking models on 4,820 MovieLens test users.</p>
+        <p>I connected two preference editors to ranking APIs and benchmarked the models behind the suggestions. I also traced why refreshing a profile could change the results.</p>
+        <span class="case-link">Read the research case study</span>
       </a>
       <a class="card" href="product-page.html">
         <div class="thumb storefront"><img src="assets/product-page.webp" width="1140" height="555" loading="lazy" alt="Auréa Store sneaker product page"></div>
-        <span class="category">E-commerce · Front-end development</span>
+        <span class="category">Product design · HTML and CSS</span>
         <h3>Shopify-style product page</h3>
-        <p>A responsive storefront that puts a shopper’s size selection and purchase action next to the product.</p>
+        <p>I built a responsive storefront that keeps the product, size selector and purchase button together as the layout changes.</p>
+        <span class="case-link">See the storefront design</span>
       </a>
     </div>
   </section>
   <section class="study-band" id="work" aria-labelledby="testing-heading">
-    <div><p class="eyebrow">UX research experience</p><h2 id="testing-heading">Website usability <em>testing.</em></h2>
-      <p>I conducted website usability testing for these five projects between January 2023 and April 2024.</p>
+    <div>
+      <p class="eyebrow">UX research</p>
+      <h2 id="testing-heading">Website usability <em>testing</em></h2>
+      <p>From January 2023 to April 2024, I conducted website usability testing for CookIt, BanQ, OffTheGrid, Moveo and ACI.</p>
     </div>
     <div class="testing-projects"><dl>
       <div><dt>CookIt</dt><dd><time datetime="2023-01">Jan</time>–<time datetime="2023-02">Feb 2023</time></dd><dd class="period-track" aria-hidden="true" style="--start:0"><span></span></dd></div>
@@ -50,18 +98,29 @@
     <div class="track-axis" aria-hidden="true"><span>Jan 2023</span><span>Apr 2024</span></div></div>
   </section>
   <section class="focus" id="about" aria-labelledby="about-heading">
-    <div><h2 id="about-heading">Research &amp; <em>experience.</em></h2>
-      <p>I started in financial software, redesigning trading interfaces and working with front-end developers to test and refine them. I now bring that experience, a background in computer engineering, and an MBA in strategy to human–AI interaction research.</p>
-      <a class="quiet" href="NedaAdlResume.pdf" download>Download résumé (PDF)</a>
+    <div>
+      <h2 id="about-heading">Research &amp; <em>experience</em></h2>
+      <p>I began in financial software, using client feedback to redesign trading interfaces. Today I study how people can spot and correct assumptions in AI systems.</p>
+      <p>My background includes computer engineering, an MBA in strategy and an MSc in UX Design in progress at HEC Montréal.</p>
+      <div class="actions"><a class="quiet" href="NedaAdlResume.pdf" download>Download résumé (PDF)</a><a href="https://mila.quebec/en/directory/neda-adl">Mila profile</a></div>
     </div>
     <dl class="roles">
-      <div><dt>Graduate researcher</dt><dd>HEC Montréal · 2025–present</dd><dd>Supervised by Prof. Laurent Charlin. I develop preference-editing prototypes and design task-based studies.</dd></div>
-      <div><dt>Technical project coordinator &amp; UI/UX associate</dt><dd>Saman Bank Brokerage · 2019–2022</dd><dd>Tested client-facing prototypes and coordinated implementation with front-end developers.</dd></div>
-      <div><dt>IT support specialist &amp; UI designer</dt><dd>Saman Bank Brokerage · 2014–2019</dd><dd>Redesigned trading interfaces using feedback from users and trained staff on internal systems.</dd></div>
+      <div>
+        <dt>Graduate researcher</dt><dd>HEC Montréal · 2025–present</dd>
+        <dd>With Prof. Laurent Charlin, I investigate how viewers control recommendations. I use Python and LLM APIs to turn ratings into editable profiles and design tasks to evaluate those controls.</dd>
+      </div>
+      <div>
+        <dt>Technical project coordinator &amp; UI/UX associate</dt><dd>Saman Bank Brokerage · 2019–2022</dd>
+        <dd>I ran user tests, revised prototypes and worked with front-end developers to implement designs across devices.</dd>
+      </div>
+      <div>
+        <dt>IT support specialist &amp; UI designer</dt><dd>Saman Bank Brokerage · 2014–2019</dd>
+        <dd>I redesigned trading interfaces with UX designers and trained staff to use internal systems.</dd>
+      </div>
     </dl>
   </section>
-  <section class="recognition" aria-labelledby="recognition-title">
-    <h2 id="recognition-title">Talks &amp; <em>recognition.</em></h2>
+  <section class="recognition" id="recognition" aria-labelledby="recognition-title">
+    <h2 id="recognition-title">Talks &amp; <em>recognition</em></h2>
     <div class="recognition-grid">
       <article><p class="category">Research communication · June 2026</p>
         <h3>Does AI Really Know What I Like?</h3>
@@ -76,8 +135,19 @@
     </div>
   </section>
   <section class="contact" id="contact">
-    <div><h2>Work with <em>me.</em></h2><p>Hiring for AI product research or UX research? I’d like to hear what your team is building and which user questions you need to answer.</p></div>
-    <div><a class="cta" href="mailto:neda@mila.quebec">neda@mila.quebec</a><div class="about-links"><a href="https://www.linkedin.com/in/nedaadl/">LinkedIn</a><a href="https://github.com/Nood22">GitHub</a></div></div>
+    <div>
+      <h2>Get in <em>touch</em></h2>
+      <p>Hiring for UX research or applied AI? I’d love to hear about your team and the problems you’re working on.</p>
+    </div>
+    <div>
+      <a class="cta" href="mailto:neda@mila.quebec">neda@mila.quebec</a>
+      <div class="about-links"><a href="https://www.linkedin.com/in/nedaadl/">LinkedIn</a><a href="https://github.com/Nood22">GitHub</a><a href="NedaAdlResume.pdf" download>Résumé (PDF)</a></div>
+    </div>
   </section>
 </main>
-<footer class="foot wrap"><small>NoodStyle &nbsp;/&nbsp; Professional portfolio</small><a href="#top">Back to top</a></footer></body></html>
+  <footer class="foot wrap">
+    <small>Neda Adl · Montréal, Québec</small>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
