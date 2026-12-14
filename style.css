@@ -98,3 +98,16 @@
   nav a { padding-block: 5px; }
 }
 @media print { .back-link { display: none; } }
+
+.intro-links, .about-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.2rem;
+  margin-top: 1.5rem;
+}
+.introduction .intro-links .cta { margin-top: 0; }
+@media (max-width: 600px) {
+  .nav { flex-wrap: wrap; gap: .25rem 1rem; padding-block: .75rem; }
+  .nav nav { flex-wrap: wrap; gap: .3rem 1rem; }
+}
