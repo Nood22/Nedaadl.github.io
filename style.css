@@ -47,7 +47,7 @@ body {
 h1,h2,h3,p,dl,dd,figure,fieldset { margin: 0 }
 fieldset,legend { padding: 0; border: 0; min-width: 0 }
 h1,h2,h3,.brand { font-family: var(--serif); color: var(--ink); line-height: 1.05 }
-h1 { font-size: clamp(54px,5.35vw,76px); letter-spacing: -.04em; font-weight: 400 }
+h1 { font-size: clamp(44px,4.2vw,58px); letter-spacing: -.04em; font-weight: 400 }
 h2 { font-size: clamp(38px,4vw,56px); letter-spacing: -.035em; font-weight: 500 }
 h3 { font-weight: 550; font-size: clamp(28px,2.6vw,36px); letter-spacing: -.025em; line-height: 1.12 }
 em { font-weight: 450 }
@@ -63,7 +63,7 @@ a:hover { color: var(--berry) }
 header { border-bottom: 1px solid var(--line) }
 .nav,.nav nav,.foot,.actions,.about-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap }
 .nav,.foot { justify-content: space-between }
-.nav { padding-block: 20px; font-size: 16px }
+.nav { padding-block: 12px; font-size: 16px }
 .nav nav { gap: 30px }
 .nav a,.cta,.stats a,.next { text-decoration: none }
 .brand { font-size: 25px; letter-spacing: -.035em }
@@ -96,10 +96,11 @@ header { border-bottom: 1px solid var(--line) }
   grid-template-columns: 1.4fr 1fr;
   gap: 5%;
   align-items: center;
-  padding: 58px 0 54px;
+  padding: 32px 0 38px;
 }
-.intro h1 { text-wrap: balance }
-.intro { display: grid; justify-items: start; gap: 29px; padding-bottom: 18px }
+.intro h1 { text-wrap: balance; max-width: 11em }
+.intro .cta { padding: 12px 22px }
+.intro { display: grid; justify-items: start; gap: 18px }
 .ink { position: relative; display: inline-block }
 .ink svg {
   position: absolute;
@@ -114,12 +115,13 @@ header { border-bottom: 1px solid var(--line) }
   stroke-dasharray: 1;
 }
 .lead,.case-intro p { max-width: 540px; font-size: 18px; line-height: 1.65 }
-.portrait { position: relative; height: clamp(495px,42vw,560px); isolation: isolate }
+.lead { font-size: 17px; line-height: 1.55; max-width: 570px }
+.portrait { position: relative; width: min(100%,410px); justify-self: center; height: clamp(370px,32vw,420px); isolation: isolate }
 .portrait img {
   position: absolute;
   right: 5%;
-  width: 80%;
-  height: calc(100% - 76px);
+  width: 70%;
+  height: calc(100% - 82px);
   object-fit: cover;
   object-position: 53% 50%;
   border-radius: 50% 50% 24px 24px / 39% 39% 24px 24px;
@@ -128,31 +130,31 @@ header { border-bottom: 1px solid var(--line) }
   position: absolute;
   top: -6%;
   right: -6%;
-  width: 37%;
+  width: 33%;
   fill: var(--muted);
   font: 500 12px var(--mono);
   letter-spacing: 2px;
 }
 .demo {
   position: absolute;
-  bottom: 12px;
-  left: -4%;
-  width: min(322px,94%);
+  bottom: 8px;
+  left: 0;
+  width: min(262px,90%);
   background: var(--ink);
   color: white;
   border-radius: 19px;
-  padding: 55px 23px 22px;
-  font: 500 14px var(--mono);
+  padding: 40px 16px 14px;
+  font: 500 13px var(--mono);
   box-shadow: 0 12px 32px #21132215;
 }
-.demo legend { position: absolute; top: 20px; color: #ded7df }
-.film { position: absolute; right: 23px; top: 18px; color: var(--pink) }
-.demo label { display: grid; grid-template-columns: 62px 1fr 40px; align-items: center; gap: 10px }
+.demo legend { position: absolute; top: 13px; color: #ded7df }
+.film { position: absolute; right: 16px; top: 10px; color: var(--pink) }
+.demo label { display: grid; grid-template-columns: 50px 1fr 34px; align-items: center; gap: 10px }
 .demo label span { text-align: right; color: var(--lime) }
 .demo input {
   appearance: none;
   width: 100%;
-  height: 33px;
+  height: 27px;
   margin: 0;
   cursor: pointer;
   background: linear-gradient(to right,var(--lime) var(--fill),#514856 var(--fill)) center / 100% 5px no-repeat;
@@ -173,7 +175,7 @@ header { border-bottom: 1px solid var(--line) }
   color: var(--ink);
   border-radius: 5px;
   font-weight: 700;
-  padding: 8px 15px;
+  padding: 6px 12px;
   transform: rotate(-5deg);
 }
 .stats,.contact,.profile-facts {
@@ -185,13 +187,14 @@ header { border-bottom: 1px solid var(--line) }
   gap: 5%;
   grid-template-columns: repeat(3,1fr);
 }
+.stats { padding: 30px clamp(28px,3.6vw,48px) }
 .stats a { color: #e1dae1; font-size: 16px; font-weight: 400 }
 .stats span { display: block; color: #beb4c2; padding-bottom: 14px; border-bottom: 1px solid #443a48; letter-spacing: .14em }
 .stats strong {
   display: block;
-  margin: 20px 0 12px;
+  margin: 12px 0 6px;
   color: var(--pink);
-  font: 350 clamp(42px,4.5vw,62px)/1 var(--serif);
+  font: 350 clamp(36px,3.6vw,50px)/1 var(--serif);
   letter-spacing: -.045em;
 }
 .stats a:nth-child(2) strong { color: var(--lime) }
@@ -200,18 +203,23 @@ header { border-bottom: 1px solid var(--line) }
 
 /* Projects and experience */
 .block { padding-block: clamp(64px,8vw,108px) }
-.projects,.recognition-grid,.examples,.case-section,.study-band,.focus,.contact { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px }
+.project,.recognition-grid,.examples,.case-section,.focus,.contact { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px }
 .projects,.recognition-grid { margin-top: 36px }
+#development { padding-block: clamp(40px,4vw,64px) 0 }
+.projects { display: grid; gap: 24px }
+.project { align-items: center; gap: 6% }
 .project,.recognition-grid article {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
   border-radius: 24px;
   background: white;
   padding: clamp(22px,2.4vw,36px);
 }
-.project .cta,.recognition-grid a { margin-top: auto }
+.project-copy,.recognition-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.recognition-grid a { margin-top: auto }
 .project .cta { padding: 12px 22px }
 .category { font-size: 13px; letter-spacing: .04em }
 .thumb {
@@ -220,9 +228,8 @@ header { border-bottom: 1px solid var(--line) }
   background: #f3e5ed;
   border-radius: 16px;
   width: 100%;
-  min-height: clamp(290px,26vw,346px);
+  min-height: clamp(275px,23vw,316px);
   padding: 20px;
-  margin-bottom: 8px;
 }
 .store { background: #eeebe6 }
 .store img { border-radius: 8px; box-shadow: 0 10px 30px #30182b16; transition: transform .3s }
@@ -236,10 +243,9 @@ header { border-bottom: 1px solid var(--line) }
 #words:checked ~ .words-panel,#genres:checked ~ .genres-panel { display: block }
 .switcher img { width: 100%; height: clamp(104px,10vw,140px); object-fit: contain }
 figcaption { margin-top: 10px; color: var(--muted); font: 500 13px/1.5 var(--mono) }
-.study-band,.case-section,.focus,.contact { grid-template-columns: .85fr 1.15fr; gap: 9% }
-.study-band { background: #eae4de; border-radius: 24px; padding: clamp(28px,4vw,60px); align-items: center }
-.study-band h2,.case-section h2 { font-size: clamp(34px,3.1vw,45px) }
-.study-band h2 { margin: 18px 0 }
+.case-section,.focus,.contact { grid-template-columns: .85fr 1.15fr; gap: 9% }
+.study-band { background: #eae4de }
+.case-section h2 { font-size: clamp(34px,3.1vw,45px) }
 .testing-projects dl > div { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 14px 0; row-gap: 6px }
 dt { font-weight: 650 }
 .testing-projects dd,.track-axis,.roles dd:first-of-type,.foot { font: 500 14px/1.5 var(--mono); color: var(--muted) }
@@ -288,12 +294,11 @@ dt { font-weight: 650 }
 
 @media (max-width: 1050px) {
   .nav nav { gap: 20px }
-  .hero { grid-template-columns: 1.25fr 1fr; padding-block: 48px }
-  .intro { gap: 22px; padding-bottom: 0 }
-  .portrait img { width: 90%; height: 85% }
-  .demo { left: 0; bottom: 8px; max-width: 292px }
+  .hero { grid-template-columns: 1.25fr 1fr; padding-block: 28px 34px }
+  .intro { gap: 15px }
+  .portrait img { width: 75% }
   .stats { gap: 24px }
-  .study-band,.focus,.contact,.case-section { gap: 5% }
+  .project,.focus,.contact,.case-section { gap: 5% }
   .project { padding: 22px }
   .case-section { grid-template-columns: .7fr 1.3fr }
   .case-section h2 { font-size: 31px }
@@ -303,10 +308,9 @@ dt { font-weight: 650 }
   .nav { font-size: 14px }
   .nav nav { gap: 14px }
   .nav .cta { font-size: 14px; padding: 10px 16px }
-  h1 { font-size: 5.85vw }
-  .lead { font-size: 17px }
-  .portrait { height: 460px }
-  .portrait img { height: 80% }
+  h1 { font-size: 4.9vw }
+  .lead { font-size: 16px }
+  .portrait { height: 350px }
   .stats { padding: 28px; gap: 16px }
   .stats strong { font-size: 38px }
   .stats span { font-size: 12px }
@@ -317,28 +321,25 @@ dt { font-weight: 650 }
 }
 @media (max-width: 740px) {
   .wrap { width: calc(100% - 40px) }
-  .nav { display: grid; grid-template-columns: repeat(4,auto); padding-block: 14px; gap: 14px 6px }
+  .nav { display: grid; grid-template-columns: repeat(4,auto); padding-block: 10px; gap: 9px 6px }
   .nav nav { display: contents }
   .nav .cta { grid-column: 3/5; grid-row: 1; justify-self: end }
   .nav .brand { grid-column: 1/3 }
   .nav nav a:nth-child(4) { text-align: right }
-  .hero,.stats,.projects,.study-band,.focus,.recognition-grid,.contact,.examples,.profile-facts,.case-section { grid-template-columns: minmax(0,1fr); gap: 30px }
-  .hero { padding-block: 42px; gap: 50px }
-  .intro { gap: 21px }
-  h1 { font-size: clamp(38px,10.9vw,60px); text-wrap: balance }
+  .hero,.stats,.project,.focus,.recognition-grid,.contact,.examples,.profile-facts,.case-section { grid-template-columns: minmax(0,1fr); gap: 30px }
+  .hero { padding-block: 24px 32px; gap: 28px }
+  .intro { gap: 14px }
+  h1 { font-size: clamp(31px,9vw,44px); text-wrap: balance }
   .lead,.case-intro p { font-size: 16px; line-height: 1.6 }
   .micro { font-size: 12px }
   .cta { padding: 13px 21px }
-  .portrait { width: min(100%,430px); margin: auto; height: auto; min-height: 410px; aspect-ratio: .8 }
-  .portrait img { width: 85%; height: 82% }
+  .portrait { width: min(100%,310px); height: 320px }
+  .portrait img { width: 68%; height: 235px }
   .seal { right: -4%; top: -6% }
-  .demo { max-width: 275px; padding: 48px 18px 18px; font-size: 13px; bottom: 6px }
-  .demo legend { top: 16px }
-  .film { top: 14px; right: 18px }
-  .demo label { grid-template-columns: 50px 1fr 34px }
+  .demo { max-width: 226px; bottom: 5px }
   .sticker { right: -8px }
   .stats { border-radius: 22px; gap: 24px }
-  .stats strong { margin: 12px 0 6px; font-size: 42px }
+  .stats strong { font-size: 36px }
   .stats span { padding-bottom: 8px }
   .stats a { font-size: 16px }
   .projects,.recognition-grid,.examples { gap: 20px }
@@ -346,7 +347,7 @@ dt { font-weight: 650 }
   .store { padding: 24px 16px }
   .switcher img { height: clamp(88px,26vw,150px) }
   .focus,.case-section { gap: 34px }
-  .study-band,.contact { padding: 24px }
+  .contact { padding: 24px }
   .actions,.about-links,.foot { gap: 14px; font-size: 15px }
   .foot { font-size: 12px }
   .case { padding-top: 28px }
@@ -360,11 +361,9 @@ dt { font-weight: 650 }
 @media (max-width: 380px) {
   .nav { font-size: 12px }
   .project { padding: 15px }
-  .portrait { aspect-ratio: .74 }
-  .demo { width: 90% }
   .switcher { font-size: 14px }
   .testing-projects dd { font-size: 12px }
-  .study-band,.contact { padding: 18px }
+  .contact { padding: 18px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
