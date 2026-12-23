@@ -252,7 +252,7 @@ dt { font-weight: 650 }
 .period-track { grid-column: 1/-1; background: #d6cdc8; height: 5px; border-radius: 8px }
 .period-track span { display: block; background: var(--berry); width: 12.5%; height: 100%; margin-left: calc(var(--start) * 6.25%); border-radius: inherit }
 .track-axis { display: flex; justify-content: space-between; font-size: 12px }
-.focus p,.actions,.contact p { margin-top: 22px }
+.focus p,.focus .actions,.contact p { margin-top: 22px }
 .roles > div + div { padding-top: 26px; margin-top: 26px; border-top: 1px solid var(--line) }
 .roles dt { font: 550 25px/1.2 var(--serif); letter-spacing: -.02em }
 .roles dd:first-of-type { margin: 10px 0 }
