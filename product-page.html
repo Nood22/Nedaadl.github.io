@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>Shopify-style product page · Neda Adl</title>
-  <meta name="description" content="A responsive storefront demonstration in HTML and CSS by Neda Adl.">
+  <title>Auréa Store · Product design by Neda Adl</title>
+  <meta name="description" content="An interactive redesign of size selection and cart feedback on a Shopify-style sneaker page.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="store.css">
+  <script src="store.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -25,26 +27,64 @@
   <main class="wrap case" id="main">
     <a class="back-link" href="index.html#development">← Selected work</a>
     <div class="case-intro">
-      <span class="micro">Front-end development</span>
-      <h1>Shopify-style <em>product page</em></h1>
-      <p>A responsive product detail page that puts size selection and the purchase action within easy reach.</p>
-      <a class="cta" href="https://github.com/Nood22/shopify-ui-product-page">View source on GitHub <span aria-hidden="true">↗</span></a>
+      <span class="micro">Product design · E-commerce</span>
+      <h1>Choosing a size at <em>Auréa Store</em></h1>
+      <p>What happens if a shopper skips the size menu? I redesigned my sneaker page to make that choice explicit. Try adding a pair to the bag, then change the size.</p>
     </div>
+    <section class="store-demo" aria-label="Auréa Store interactive prototype">
+      <div class="store-bar">
+        <span>Auréa <em>Store</em></span>
+        <span class="cart-count">Bag (<span id="count">0</span>)</span>
+      </div>
+      <div class="store-body">
+        <img src="assets/aurea-sneaker.webp" width="1280" height="853" alt="Red knit sneaker with a white sole and red laces">
+        <div class="store-info">
+          <p class="micro">Running · Crimson</p>
+          <h2>Premium Sneakers</h2>
+          <p class="price">$149.00</p>
+          <form id="sizes" novalidate autocomplete="off">
+            <fieldset aria-describedby="size-hint">
+              <legend>Choose a size (EU)</legend>
+              <div class="size-options">
+                <label><input type="radio" name="size" value="38" required><span>38</span></label>
+                <label><input type="radio" name="size" value="39"><span>39</span></label>
+                <label><input type="radio" name="size" value="40"><span>40</span></label>
+                <label><input type="radio" name="size" value="41"><span>41</span></label>
+              </div>
+            </fieldset>
+            <p id="size-hint" role="alert"></p>
+            <button class="add" type="submit">Add to bag</button>
+          </form>
+          <div id="bag" hidden>
+            <p id="confirmation" tabindex="-1"></p>
+            <button id="edit" type="button">Change size</button>
+            <button id="remove" type="button">Remove</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="demo-note">Interactive prototype · No checkout or payment</p>
+    <section class="case-section">
+      <h2>Where the first version fell short</h2>
+      <div>
+        <p>I built the original Shopify-style page in HTML and CSS. Its dropdown always showed 38 first. Looking at the page, I couldn’t tell whether a shopper had chosen that size or skipped the menu. The button also gave no feedback when clicked.</p>
+        <a class="original-source" href="https://github.com/Nood22/shopify-ui-product-page">View the original on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
     <figure class="product-preview">
-      <img src="assets/product-page.webp" width="1140" height="555" alt="Auréa Store product page with a red sneaker, size menu and Add to Cart button.">
-      <figcaption>Desktop view of the Auréa Store demo</figcaption>
+      <img src="assets/product-page.webp" width="1140" height="555" loading="lazy" alt="Original Auréa Store page showing 38 in a closed size menu above Add to Cart.">
+      <figcaption>First version · The dropdown hid the other three sizes.</figcaption>
     </figure>
     <section class="case-section">
-      <h2>The design brief</h2>
-      <p>I translated a storefront design into HTML and CSS. A shopper needs to see the product and its price, choose a size and find the purchase button without losing their place.</p>
+      <h2>Four sizes, one choice</h2>
+      <div>
+        <p>With only four sizes, I could show every option in one row, even on a phone. I placed the button directly below that row. If someone skips the choice, the page explains what’s missing and moves focus to the first size.</p>
+        <p>I used JavaScript to confirm the size in the bag and let shoppers change it in place. Changing a size updates the same pair, so the shopper never has to remove it and start over.</p>
+      </div>
     </section>
     <section class="case-section">
-      <h2>Implementation</h2>
-      <p>I used Flexbox to place the photo beside the product details. At 900 pixels and below, the layout stacks vertically. The size selector and purchase button stay together at the same width, so the next action follows directly after the choice.</p>
-    </section>
-    <section class="case-section">
-      <h2>Scope</h2>
-      <p>The demo covers product presentation and size selection. The source includes the HTML structure and the responsive CSS for both layouts.</p>
+      <h2>What I’d test next</h2>
+      <p>I’d ask shoppers to add a size 40, then tell them they need a 39. Can they change it without help? I’d check the final size and quantity, and note where they hesitate or look for a separate cart page.</p>
     </section>
     <a class="next" href="editable-profiles.html">Next project · Controllable movie recommendations</a>
   </main>
