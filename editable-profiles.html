@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
   <title>Controllable movie recommendations · Neda Adl</title>
-  <meta name="description" content="Two preference editors, a reliability fix and an offline ranking evaluation for an AI movie recommender.">
+  <meta name="description" content="Explore 25 training runs, offline rankings and a 30-person study of two ways to edit movie recommendations.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="training.css">
+  <script src="training-data.js" defer></script>
+  <script src="training.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +34,8 @@
     <p>A viewer likes thoughtful dramas. How can they tell a movie recommender what “thoughtful” means to them? I built two interfaces to explore what people can express with words and with genre controls.</p>
     <div class="actions">
       <a class="cta" href="https://tearsgersab.tail9d6ed0.ts.net/">Try TEARS &amp; GERS <span aria-hidden="true">↗</span></a>
+      <a href="#training">Explore model training</a>
+      <a href="#user-study">Study results</a>
       <a href="https://github.com/Nood22/Movie_Recommender">View source on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -40,7 +46,7 @@
   <dl class="profile-facts" aria-label="Project details">
     <div><dt>My role</dt><dd>Graduate researcher, HEC Montréal</dd></div>
     <div><dt>Implementation</dt><dd>Python, LLM APIs, React and FastAPI</dd></div>
-    <div><dt>Methods</dt><dd>Offline evaluation and usability study design</dd></div>
+    <div><dt>Methods</dt><dd>25 training runs and a 30-person usability study</dd></div>
   </dl>
   <section class="case-section">
     <h2>Two ways to edit preferences</h2>
@@ -51,27 +57,133 @@
     <figure><img src="assets/tears.png" alt="A viewer’s summary says I enjoy thoughtful dramas."><figcaption>TEARS · Natural-language editing</figcaption></figure>
     <figure><img src="assets/gers.png" alt="Controls to raise, lower or remove each genre weight."><figcaption>GERS · Genre controls</figcaption></figure>
   </div>
+  <section class="insight" id="training">
+    <p class="category">Model training · MovieLens 32M</p>
+    <h2>When should I stop training?</h2>
+    <p>I trained each model for 200 passes through the data. For TEARS Base with seed 2022, the best rankings for new viewers came at pass 119. Training loss kept falling after that, so choosing the model by loss alone would have missed the best version.</p>
+    <div class="run-panel" hidden>
+      <div class="run-controls">
+        <label>Model
+          <select id="model">
+            <option value="tears_base">TEARS Base</option>
+            <option value="gers_base">GERS Base</option>
+            <option value="recvae">RecVAE</option>
+            <option value="tears_recvae">TEARS–RecVAE</option>
+            <option value="gers_recvae">GERS–RecVAE</option>
+          </select>
+        </label>
+        <label>Seed
+          <select id="seed">
+            <option>2020</option><option>2021</option><option selected>2022</option><option>2023</option><option>2024</option>
+          </select>
+        </label>
+        <label>Metric
+          <select id="metric">
+            <option value="score">Validation NDCG@50</option>
+            <option value="loss">Training loss</option>
+          </select>
+        </label>
+      </div>
+      <p id="model-note"></p>
+      <figure>
+        <figcaption id="curve-caption"></figcaption>
+        <svg id="curve" role="img" aria-labelledby="curve-caption" aria-describedby="curve-summary"></svg>
+        <div class="scrub">
+          <label for="epoch">Epoch <output id="readout" for="epoch"></output></label>
+          <input type="range" id="epoch" min="1" max="200" value="119" aria-describedby="curve-caption">
+          <button type="button" id="peak">Jump to best</button>
+        </div>
+      </figure>
+      <div aria-live="polite" aria-atomic="true">
+        <dl class="run-stats">
+          <div><dt>Best validation</dt><dd id="best"></dd></div>
+          <div><dt>Final validation</dt><dd id="last"></dd></div>
+          <div><dt>Run time</dt><dd id="hours"></dd></div>
+          <div><dt>Peak GPU memory</dt><dd id="memory"></dd></div>
+        </dl>
+        <p id="curve-summary"></p>
+      </div>
+    </div>
+    <p class="checkpoint-note">For the study, I used the saved models from seed 2022. TEARS Base peaked at epoch 119 and GERS–RecVAE at epoch 22. The full runs took 62.81 and 1.35 hours respectively, including validation. These times measure training work before anyone used the editors.</p>
+    <div class="training-method">
+      <h3>How I chose a checkpoint</h3>
+      <ol class="task-sequence">
+        <li><strong>Keep future ratings hidden</strong>I split 200,948 viewers into 180,948 for training, 10,000 for validation and 10,000 for testing. For the last two groups I used the earliest 70% of each history as input and held back the rest. A movie rated four stars or higher counted as a hit if it appeared in the top 50.</li>
+        <li><strong>Build an editable profile</strong>I kept films with at least 20 training ratings, leaving 22,343 titles and 31,704,735 ratings across the three groups. I used up to 50 of each viewer’s most recent films from the input history to generate a taste summary with GPT-5-mini for TEARS. For GERS, I counted genres in each viewer’s favorite films.</li>
+        <li><strong>Repeat the comparison</strong>After a pilot with 9,763 users, I trained five model families with five random seeds each. Each run used the same viewers and movies. After each pass through the training data, or epoch, I checked the rankings for the 9,920 validation viewers who had rated at least one held-out film four stars or higher.</li>
+      </ol>
+    </div>
+    <details class="recipe">
+      <summary>Training settings and selection criteria</summary>
+      <p>I adapted the TEARS and GERS models from Penaloza and colleagues. Each model represents taste with 400 numbers. For text, I adapted T5-base with LoRA (rank 64, scale 16). For genres, I normalized counts across 20 categories. The hybrids keep the trained RecVAE ratings encoder fixed and learn to align the editable profile with it.</p>
+      <p>I used AdamW on GPU with bfloat16 mixed precision, batches of 64 for training and 256 for validation, and gradient clipping at 5. I set the learning rate to 0.001 for RecVAE and GERS Base and 0.0001 for the other models. Dropout was 0.4 for RecVAE and 0.1 for the editable models.</p>
+      <p>NDCG@50 rewards a model for placing relevant films near the top of the first 50 results. I selected the highest validation score in each run. For hybrids I averaged scores from three settings, using ratings alone, an equal blend and the editable profile alone. The chart shows this average for hybrids. Training loss measures a different objective for each family, so I compare it only within a run.</p>
+    </details>
+  </section>
+    <section class="insight" id="test-results">
+      <p class="category">Offline evaluation · MovieLens 32M</p>
+      <h2>What did the models find for new viewers?</h2>
+      <p>I tested the two study models on 9,909 viewers with at least one highly rated film in their held-out history. I excluded movies they had already seen in the input. The genre model found more favorites when I combined the genre profile with rating history.</p>
+      <div class="plots">
+        <figure class="plot">
+          <figcaption>Share of favorites retrieved<span>Mean Recall@50 · scale from 0 to 40%</span></figcaption>
+          <ul>
+            <li><span>TEARS Base · text</span><strong>25.13%</strong><div class="bar" aria-hidden="true"><i style="width:62.815%"></i></div></li>
+            <li class="alt"><span>GERS hybrid · equal blend</span><strong>33.29%</strong><div class="bar" aria-hidden="true"><i style="width:83.230%"></i></div></li>
+          </ul>
+          <p>Based on the unrounded scores, the difference was 8.17 percentage points before anyone edited a profile. The study models differed in both their inputs and architecture.</p>
+        </figure>
+        <figure class="plot">
+          <figcaption>What the blend changed<span>GERS–RecVAE · test NDCG@50 on a 0 to 0.30 scale</span></figcaption>
+          <ul>
+            <li><span>Ratings only</span><strong>0.23201</strong><div class="bar" aria-hidden="true"><i style="width:77.337%"></i></div></li>
+            <li class="alt"><span>Equal blend</span><strong>0.24147</strong><div class="bar" aria-hidden="true"><i style="width:80.490%"></i></div></li>
+            <li><span>Genres only</span><strong>0.17357</strong><div class="bar" aria-hidden="true"><i style="width:57.857%"></i></div></li>
+          </ul>
+          <p>Of these three settings, the equal blend ranked relevant films highest. That was the setting used in the study.</p>
+        </figure>
+      </div>
+    </section>
   <section class="case-section">
     <h2>What changed on refresh?</h2>
     <div><p>Two requests with the same movie rating returned different lists. Replaying the same profile through the model produced identical scores. The difference came from the language model rephrasing the profile on refresh.</p>
     <p>I reused the validated wording for the same viewer and input. An explicit edit still goes directly to the ranking model. This gives each viewer a stable starting point for comparing the effect of a change.</p></div>
   </section>
+    <section class="insight" id="user-study">
+      <p class="category">Moderated usability study · 30 people</p>
+      <h2>What felt true to viewers, and what could they change?</h2>
+      <p>I asked everyone to use both editors and varied which one came first. People reviewed their profiles, tried to move specific films up or down, then adapted the list to an occasion. Two tasks brought out different strengths.</p>
+      <div class="plots">
+        <figure class="plot">
+          <figcaption>How well did the profile capture their taste?<span>Average profile ratings · 1 to 7, higher is better</span></figcaption>
+          <ul>
+            <li><span>TEARS · written profile</span><strong>5.49</strong><div class="bar scale" aria-hidden="true"><i style="width:74.861%"></i></div></li>
+            <li class="alt"><span>GERS · genres</span><strong>4.73</strong><div class="bar scale" aria-hidden="true"><i style="width:62.083%"></i></div></li>
+          </ul>
+          <p>People described how words captured qualities such as tone and dislikes that a genre label could miss.</p>
+        </figure>
+        <figure class="plot">
+          <figcaption>How well did the list fit the occasion?<span>Average mood and context ratings · 1 to 7, higher is better</span></figcaption>
+          <ul>
+            <li><span>TEARS · written profile</span><strong>4.83</strong><div class="bar scale" aria-hidden="true"><i style="width:63.750%"></i></div></li>
+            <li class="alt"><span>GERS · genres</span><strong>5.58</strong><div class="bar scale" aria-hidden="true"><i style="width:76.250%"></i></div></li>
+          </ul>
+          <p>For a quick change of mood, people rated the genre controls higher. I’d test a written profile with temporary genre adjustments.</p>
+        </figure>
+      </div>
+    </section>
   <section class="case-section" id="ranking-evaluation">
-  <h2>Evaluating the rankings</h2>
+  <h2>Earlier work on MovieLens 1M</h2>
   <div><p>In a separate offline test on MovieLens, I set aside each viewer’s last rating of four stars or higher. Recall@10 measures how often the model put that movie in the top ten. Movies already in the input history were excluded.</p>
   <p>Across 4,820 test users, EASE placed the held-out movie in the top ten more often than item–item collaborative filtering. It also recommended a larger share of the catalog, while average genre diversity fell from 0.7758 to 0.7512.</p>
-  <table class="results"><caption>Offline results on MovieLens 1M</caption>
+  <table class="results"><caption>Offline results on MovieLens 1M<br><small>Both columns use a 0 to 25% scale.</small></caption>
     <thead><tr><th scope="col">Model</th><th scope="col">Recall@10</th><th scope="col">Catalog coverage</th></tr></thead>
-    <tbody><tr><th scope="row">Item–item CF</th><td>5.98%</td><td>8.72%</td></tr>
-    <tr><th scope="row">EASE</th><td>10.46%</td><td>21.42%</td></tr></tbody>
+    <tbody><tr><th scope="row">Item–item CF</th><td>5.98%<span class="cell-bar" aria-hidden="true"><i style="width:23.92%"></i></span></td><td>8.72%<span class="cell-bar" aria-hidden="true"><i style="width:34.88%"></i></span></td></tr>
+    <tr><th scope="row">EASE</th><td>10.46%<span class="cell-bar" aria-hidden="true"><i style="width:41.84%"></i></span></td><td>21.42%<span class="cell-bar" aria-hidden="true"><i style="width:85.68%"></i></span></td></tr></tbody>
   </table>
-  <p>A separate validation run favored a zero diversity penalty. I kept EASE as the baseline. The planned usability study addresses a different question — whether people can make the system respond to their edits.</p></div>
+  <p>A separate validation run favored a zero diversity penalty. I kept EASE as the baseline for this smaller dataset. Its single-film test and shorter list make these numbers difficult to compare directly with the MovieLens 32M results.</p></div>
 </section>
 
-  <section class="case-section">
-    <h2>Usability study design</h2>
-    <p>I designed a within-subjects study in which each participant would try both editors. The planned tasks, questionnaires and interviews will examine which preferences people can express, how they interpret a changed list and how much control they feel.</p>
-  </section>
   <a class="next" href="usability.html">Next project · Website UX research</a>
 </main>
   <footer class="foot wrap">

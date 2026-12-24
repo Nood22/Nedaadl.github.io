@@ -8,6 +8,7 @@
   <meta name="description" content="An interactive redesign of size selection and cart feedback on a Shopify-style sneaker page.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="studies.css">
   <script src="store.js" defer></script>
 </head>
 <body id="top">
@@ -80,6 +81,32 @@
       <div>
         <p>With only four sizes, I could show every option in one row, even on a phone. I placed the button directly below that row. If someone skips the choice, the page explains what’s missing and moves focus to the first size.</p>
         <p>I used JavaScript to confirm the size in the bag and let shoppers change it in place. Changing a size updates the same pair, so the shopper never has to remove it and start over.</p>
+      </div>
+    </section>
+    <section class="insight" id="breakdown">
+      <p class="category">Prototype measurements</p>
+      <h2>What fits on a small screen?</h2>
+      <p>I checked the page in Chromium at nine widths from 320 to 1,440 pixels. All four sizes stayed in one row. The biggest change came just above 740 pixels, when the product photo moved beside the size picker.</p>
+      <div class="plots">
+        <figure class="plot">
+          <figcaption>Sizes visible before a click<span>Original and redesigned pages · 4 sizes available</span></figcaption>
+          <ul>
+            <li><span>Closed dropdown</span><strong>1 of 4</strong><div class="bar" aria-hidden="true"><i style="width:25.000%"></i></div></li>
+            <li class="alt"><span>Size buttons</span><strong>4 of 4</strong><div class="bar" aria-hidden="true"><i style="width:100.000%"></i></div></li>
+          </ul>
+          <p>The dropdown showed 38 by default. The new row shows every option and leaves the choice open.</p>
+        </figure>
+        <figure class="plot">
+          <figcaption>Width of one size button<span>Selected viewport widths · 0 to 160 CSS pixels</span></figcaption>
+          <ul>
+            <li><span>320 px · stacked</span><strong>55 px</strong><div class="bar" aria-hidden="true"><i style="width:34.375%"></i></div></li>
+            <li><span>390 px · stacked</span><strong>73 px</strong><div class="bar" aria-hidden="true"><i style="width:45.625%"></i></div></li>
+            <li><span>740 px · stacked</span><strong>158 px</strong><div class="bar" aria-hidden="true"><i style="width:98.750%"></i></div></li>
+            <li class="alt"><span>741 px · two columns</span><strong>58 px</strong><div class="bar" aria-hidden="true"><i style="width:36.250%"></i></div></li>
+            <li class="alt"><span>1,440 px · two columns</span><strong>101 px</strong><div class="bar" aria-hidden="true"><i style="width:63.125%"></i></div></li>
+          </ul>
+          <p>I measured the rendered controls, rounded to the nearest pixel. The narrowest button I measured was 55 pixels wide and 48 pixels tall.</p>
+        </figure>
       </div>
     </section>
     <section class="case-section">
