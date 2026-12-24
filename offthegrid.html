@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>Off the Grid · From product research to an inquiry · Neda Adl</title>
-  <meta name="description" content="How our team used Google Analytics 4 and UX interviews to understand why people hesitated to inquire about Off the Grid’s electricity-generating bikes.">
+  <title>Off the Grid · UX research by Neda Adl</title>
+  <meta name="description" content="Off the Grid makes exercise bikes that generate electricity. The site invited visitors to “Request Order” before giving them a clear way to compare the bike’s features or ask about price.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,62 +24,80 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case" id="main">
-    <a class="back-link" href="usability.html#offthegrid">← Website UX research</a>
+  <main class="wrap case report" id="main">
+    <a class="back-link" href="usability.html#offthegrid">← All five studies</a>
     <div class="case-intro">
       <span class="micro">Off the Grid · October – November 2023</span>
       <h1>What if I’m <em>just looking?</em></h1>
-      <p>Off the Grid makes exercise bikes that generate electricity. Visitors wanted to compare prices and specifications, but the site invited them to “Request Order.” To some, clicking that button felt like committing to a purchase.</p>
+      <p>Off the Grid makes exercise bikes that generate electricity. The site invited visitors to “Request Order” before giving them a clear way to compare the bike’s features or ask about price.</p>
+      <nav class="actions" aria-label="Study sections">
+        <a href="#results">Results</a><a href="#screens">Website</a><a href="#questions">Research questions</a><a href="#next">Next test</a>
+      </nav>
     </div>
-    <dl class="profile-facts" aria-label="Project overview">
-      <div><dt>My role</dt><dd>UX research and web analytics on a four-person team</dd></div>
-      <div><dt>Methods</dt><dd>Google Analytics 4 (GA4) and UX interviews</dd></div>
-      <div><dt>Goal</dt><dd>Reach workplace buyers and increase product inquiries</dd></div>
+    <dl class="profile-facts" aria-label="Study overview">
+      <div><dt>My role</dt><dd>Web analytics and UX review on a four-person team</dd></div>
+      <div><dt>Analytics audience</dt><dd><strong>8,410</strong> website visitors over 12 months</dd></div>
+      <div><dt>Methods</dt><dd>Google Analytics 4 (GA4), campaign analysis and a review of the inquiry form</dd></div>
     </dl>
-    <section class="case-section">
+    <section id="results" class="case-section">
       <div>
+        <p class="category">Study results</p>
         <h2>How often did visitors get in touch?</h2>
-        <p>We counted a form submission as a conversion. Across a year of GA4 data, the site recorded about four submissions per 1,000 visitors.</p>
-        <p>We also found an error in the submission flow and gaps in tracking. We recommended fixing both before measuring the effect of any design change.</p>
+        <p>GA4 recorded 33 form submissions from September 2022 through August 2023, or about four submissions per 1,000 visitors. We also found a form error and gaps in event tracking. The recorded rate may miss some inquiries.</p>
       </div>
-      <figure class="inquiry-rate">
-        <figcaption>September 2022 – August 2023</figcaption>
-        <p><strong>33</strong> recorded submissions</p>
-        <p><strong>8,410</strong> website visitors</p>
-        <dl>
-          <div><dt>Recorded rate</dt><dd>0.4%</dd></div>
-          <div><dt>Proposed target</dt><dd>1.6%</dd></div>
-        </dl>
+      <figure class="plot">
+        <figcaption>Form submissions per website visitor<span>Rate on a 0–2% scale</span></figcaption>
+        <ul>
+          <li><span>Recorded rate</span><strong>0.4%</strong><div class="bar" aria-hidden="true"><i style="width:19.620%"></i></div></li>
+          <li class="target"><span>Proposed target</span><strong>1.6%</strong><div class="bar" aria-hidden="true"><i style="width:80.000%"></i></div></li>
+        </ul>
+        <p>We proposed a fourfold increase from the rounded baseline. No post-launch rate was available.</p>
       </figure>
     </section>
-    <section class="case-section">
-      <h2>What visitors wanted to know</h2>
-      <div>
-        <p>In interviews, people described a crowded homepage. Some were still unsure what the company sold. Others knew they wanted a bike but couldn’t find the price or technical details they needed to compare options.</p>
-        <p>We proposed a dedicated product page showing how the bike generates electricity, where it’s made and how the training app works. The mockup brings the bike, its specifications and warranty together. It still leaves out the exact price, a detail I’d add in the next version.</p>
+    <section id="screens" class="study-screens">
+      <p class="category">Website and study area</p>
+      <h2>Off the Grid</h2>
+      <p>We reviewed the route from the homepage to a product inquiry. The archive shows the French homepage with its static background. Our concept puts the bike, energy features and warranty on one page.</p>
+      <div class="actions"><a href="https://web.archive.org/web/20231021084331/https://www.getoffthegrid.ca/">Archived homepage <span aria-hidden="true">↗</span></a> <a href="assets/off-the-grid-product.jpg">Product page concept <span aria-hidden="true">↗</span></a></div>
+      <div class="screens screens-2">
+        <figure>
+          <a class="expand" href="assets/studies/offthegrid.jpg" aria-label="Enlarge Off the Grid homepage with its original navigation and spinning bike headline"><img src="assets/studies/offthegrid.jpg" alt="Off the Grid homepage with its original navigation and spinning bike headline" loading="lazy"></a>
+          <figcaption>Homepage · October 2023 archive</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/off-the-grid-product.jpg" aria-label="Enlarge Product concept with bike features and specifications"><img src="assets/off-the-grid-product.jpg" alt="Product concept with bike features and specifications" loading="lazy"></a>
+          <figcaption>Product page · team proposal</figcaption>
+        </figure>
       </div>
     </section>
-    <figure class="product-preview bike-preview">
-      <a href="assets/off-the-grid-product.jpg"><img src="assets/off-the-grid-product.jpg" width="960" height="540" loading="lazy" alt="Open the full-size Off the Grid mockup showing the exercise bike, energy features, specifications and warranty."></a>
-      <figcaption>Our team’s proposed product page · Select the image for a larger view.</figcaption>
-    </figure>
     <section class="case-section">
-      <div>
-        <h2>Three ways to start a conversation</h2>
-        <p>We proposed changing the invitation based on where visitors were in their decision. Someone learning about the bike could ask a question before requesting an order.</p>
-      </div>
-      <ol class="task-sequence">
-        <li><strong>Homepage · “Learn More”</strong>Introduce the bike to visitors exploring workplace sustainability options.</li>
-        <li><strong>FAQ · “Inquire About the Bike”</strong>Give people a way to ask about pricing or technical details.</li>
-        <li><strong>Product page · “Request Order”</strong>Keep a direct route for buyers who have decided to order.</li>
-      </ol>
+      <h2>How we studied it</h2>
+      <div><p>We divided the project into two questions. How could Off the Grid reach corporate buyers, and what happened after they landed on the site?</p><p>We compared acquisition channels and calculated the submission rate from recorded form events and website visitors. Then we reviewed the information and actions available at each step. The analytics show how often people submitted the form. They cannot tell us why someone left.</p></div>
     </section>
-    <section class="case-section">
-      <h2>Reaching workplace buyers</h2>
+    <section id="questions" class="evidence">
+      <p class="category">Research questions</p>
+      <h2>Findings and <em>recommendations</em></h2>
       <div>
-        <p>We also proposed a three-month LinkedIn campaign aimed at HR teams and decision-makers with sustainability responsibilities in Canada, the United States and France. Our goal was to attract 100 new visitors from that audience.</p>
-        <p>To measure progress toward our 1.6% target, I’d track successful submissions by entry point and check how many inquiries lead to conversations with prospective buyers.</p>
+        <article>
+          <div><span class="category">RQ 01</span><h3>What can a buyer learn before making contact?</h3></div>
+          <div><h4>What we found</h4><p>The homepage split product details across several sections. Buyers had no single place to compare specifications and price.</p></div>
+          <div><h4>Recommended change</h4><p>Bring electricity generation, local production, app integration and warranty together on a product page. I’d add an explicit price or explain how to get one.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 02</span><h3>Can people ask questions before ordering?</h3></div>
+          <div><h4>What we found</h4><p>“Request Order” suggests a purchase commitment. We also found a broken submission page and incomplete tracking.</p></div>
+          <div><h4>Recommended change</h4><p>Offer “Learn More” on the homepage and “Inquire About the Bike” in the FAQ. Reserve “Request Order” for the product page. Fix the error and track confirmed submissions.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 03</span><h3>How could the company reach workplace buyers?</h3></div>
+          <div><h4>What we found</h4><p>The brand had an established LinkedIn presence. The proposal identified HR teams and sustainability decision-makers as potential buyers.</p></div>
+          <div><h4>Recommended change</h4><p>Test a three-month LinkedIn campaign in Canada, the US and France. The proposed acquisition goal was 100 new visitors from that audience.</p></div>
+        </article>
       </div>
+    </section>
+    <section class="case-section" id="next">
+      <h2>How I’d measure impact</h2>
+      <p>I’d verify that a successful submission records exactly once and a failed submission records no conversion. Then I’d compare confirmed inquiries per visitor by entry point and check how many led to conversations with prospective buyers.</p>
     </section>
     <a class="next" href="moveo.html">Next case study · Moveo Productions</a>
   </main>

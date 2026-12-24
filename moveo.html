@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>Moveo Productions · Choosing a video service · Neda Adl</title>
-  <meta name="description" content="A 12-person usability study of the Moveo Productions service catalogue and quote request form on desktop and mobile.">
+  <title>Moveo Productions · UX research by Neda Adl</title>
+  <meta name="description" content="Ten of 12 first-time visitors found the quote form without help. Only three found the catalogue that explained what they could request.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,67 +24,85 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case" id="main">
-    <a class="back-link" href="usability.html#moveo">← Website UX research</a>
+  <main class="wrap case report" id="main">
+    <a class="back-link" href="usability.html#moveo">← All five studies</a>
     <div class="case-intro">
       <span class="micro">Moveo Productions · January – February 2024</span>
       <h1>Choosing a <em>video package</em></h1>
-      <p>Ten of 12 first-time visitors found the quote form without help. Only three found the catalogue on their own. How could Moveo help visitors decide what to ask for?</p>
+      <p>Ten of 12 first-time visitors found the quote form without help. Only three found the catalogue that explained what they could request.</p>
+      <nav class="actions" aria-label="Study sections">
+        <a href="#results">Results</a><a href="#screens">Website</a><a href="#questions">Research questions</a><a href="#next">Next test</a>
+      </nav>
     </div>
     <dl class="profile-facts" aria-label="Study overview">
       <div><dt>My role</dt><dd>UX researcher on a four-person HEC Montréal team</dd></div>
-      <div><dt>Participants</dt><dd>12 students, 6 on desktop and 6 on mobile</dd></div>
-      <div><dt>Methods</dt><dd>Think-aloud sessions, effort ratings and interviews</dd></div>
+      <div><dt>Participants</dt><dd><strong>12</strong> students, 6 on desktop and 6 on mobile</dd></div>
+      <div><dt>Methods</dt><dd>Think-aloud tests, effort ratings and follow-up interviews</dd></div>
     </dl>
-    <section class="case-section">
+    <section id="results" class="case-section">
       <div>
-        <h2>Two briefs and a quote</h2>
-        <p>We asked participants to choose videos for two different clients. We varied which brief came first so that practice wouldn’t always give the same task an advantage.</p>
+        <p class="category">Study results</p>
+        <h2>Where did visitors need help?</h2>
+        <p>Finding the catalogue was the hardest step. Even after reaching it, only half of each group matched services to the brief on their own. Finding a way to contact the company was easier than deciding what to buy.</p>
       </div>
-      <ol class="task-sequence">
-        <li><strong>Recruitment · CAD 5,000</strong>Choose two videos to attract decisive, goal-oriented candidates.</li>
-        <li><strong>Marketing · CAD 9,000</strong>Choose two videos to strengthen a transportation company’s brand.</li>
-        <li><strong>Request a quote</strong>Find the form, enter the recruitment project details and submit the request.</li>
-      </ol>
+      <figure class="plot">
+        <figcaption>Participants who finished without help<span>Desktop and mobile combined · 12 participants</span></figcaption>
+        <ul>
+          <li><span>Find the catalogue</span><strong>3 of 12</strong><div class="bar" aria-hidden="true"><i style="width:25.000%"></i></div></li>
+          <li><span>Match services to a brief</span><strong>6 of 12</strong><div class="bar" aria-hidden="true"><i style="width:50.000%"></i></div></li>
+          <li><span>Find the quote form</span><strong>10 of 12</strong><div class="bar" aria-hidden="true"><i style="width:83.333%"></i></div></li>
+          <li><span>Fill out the form</span><strong>9 of 12</strong><div class="bar" aria-hidden="true"><i style="width:75.000%"></i></div></li>
+        </ul>
+        <p>These are separate tasks. People could continue after receiving help, so counts can increase.</p>
+      </figure>
     </section>
-    <section class="case-section">
-      <div>
-        <h2>Where people needed help</h2>
-        <p>Visitors looked under “Services” for the catalogue. Few expected to find it behind “See prices.” Some hesitated when the site asked for an email address before showing prices.</p>
-        <p>Once inside the catalogue, only half of each group could match services to the brief on their own. People struggled to connect the diagrams to the videos they could buy.</p>
-      </div>
-      <div class="moveo-results">
-        <table>
-          <caption>Participants who completed each step without help</caption>
-          <thead><tr><th scope="col">Step</th><th scope="col">Desktop</th><th scope="col">Mobile</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Find the catalogue</th><td>2 of 6</td><td>1 of 6</td></tr>
-            <tr><th scope="row">Match services to a brief</th><td>3 of 6</td><td>3 of 6</td></tr>
-            <tr><th scope="row">Find the quote form</th><td>5 of 6</td><td>5 of 6</td></tr>
-            <tr><th scope="row">Fill out the form</th><td>4 of 6</td><td>5 of 6</td></tr>
-          </tbody>
-        </table>
-        <p>Moderators offered help finding the catalogue after three minutes on desktop and five on mobile. The counts show where people needed help, but they can’t tell us which device was easier to use.</p>
-      </div>
-    </section>
-    <section class="case-section">
-      <h2>What happened after “Start a Project”?</h2>
-      <div>
-        <p>“Start a Project” made sense to visitors. On the contact page, though, some started scheduling a meeting before they noticed the quote form below it.</p>
-        <p>The budget field looked as if someone had already filled it in. People skipped it and ran into errors. After pressing submit, four participants were unsure whether their request had gone through.</p>
+    <section id="screens" class="study-screens">
+      <p class="category">Website and study area</p>
+      <h2>Moveo Productions</h2>
+      <p>We studied the route from the homepage to the catalogue, then the request for a quote. These previews show the current French-language site, which has changed since the study.</p>
+      <div class="actions"><a href="https://moveoproductions.com/">Homepage <span aria-hidden="true">↗</span></a> <a href="https://moveoproductions.com/#tarifs">Pricing <span aria-hidden="true">↗</span></a> <a href="https://moveoproductions.com/soummission/">Quote form <span aria-hidden="true">↗</span></a></div>
+      <div class="screens screens-2">
+        <figure>
+          <a class="expand" href="assets/studies/moveo.jpg" aria-label="Enlarge Moveo homepage with the pricing link in the top navigation"><img src="assets/studies/moveo.jpg" alt="Moveo homepage with the pricing link in the top navigation" loading="lazy"></a>
+          <figcaption>Homepage · current</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/studies/moveo-quote.jpg" aria-label="Enlarge Moveo quotation form with campaign type and contact information"><img src="assets/studies/moveo-quote.jpg" alt="Moveo quotation form with campaign type and contact information" loading="lazy"></a>
+          <figcaption>Quote request · current</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-section">
-      <h2>What we recommended</h2>
+      <h2>How we studied it</h2>
+      <div><p>Participants chose two recruitment videos within a CAD 5,000 budget and two videos for a transportation brand within CAD 9,000. We varied which brief came first, then asked everyone to request a recruitment quote.</p>
+        <table class="device-results"><caption>Unaided completion by device</caption><thead><tr><th scope="col">Task</th><th scope="col">Desktop</th><th scope="col">Mobile</th></tr></thead>
+        <tbody><tr><th scope="row">Find catalogue</th><td>2 of 6</td><td>1 of 6</td></tr><tr><th scope="row">Match services</th><td>3 of 6</td><td>3 of 6</td></tr><tr><th scope="row">Find form</th><td>5 of 6</td><td>5 of 6</td></tr><tr><th scope="row">Fill out form</th><td>4 of 6</td><td>5 of 6</td></tr></tbody></table>
+        <p>We offered help finding the catalogue after three minutes on desktop and five on mobile. Those different limits make a direct comparison between devices unreliable.</p></div>
+    </section>
+    <section id="questions" class="evidence">
+      <p class="category">Research questions</p>
+      <h2>Findings and <em>recommendations</em></h2>
       <div>
-        <p><strong>Put the catalogue under “Services.”</strong> Let visitors browse packages and prices directly. Ask for contact details only if they choose to download a brochure.</p>
-        <p><strong>Organize choices around the brief.</strong> Start with the visitor’s industry, then ask what they want the video to achieve. Show matching services first and offer the supporting diagrams as optional reading.</p>
-        <p><strong>Put the quote form above the scheduler.</strong> Leave the budget field empty with a currency label beside it. When submission succeeds, replace the form with a confirmation that explains what happens next.</p>
+        <article>
+          <div><span class="category">RQ 01</span><h3>Where do visitors look for the catalogue?</h3></div>
+          <div><h4>What we found</h4><p>Visitors tried “Services.” Few expected to find the catalogue behind “See prices.” Some hesitated to give an email address before seeing prices.</p></div>
+          <div><h4>Recommended change</h4><p>List packages and prices under “Services.” Ask for contact details only if someone wants a downloadable brochure.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 02</span><h3>How do visitors choose a service?</h3></div>
+          <div><h4>What we found</h4><p>People struggled to connect diagrams in the catalogue to the videos they could buy. There was no obvious starting point for either brief.</p></div>
+          <div><h4>Recommended change</h4><p>Start with the client’s industry and goal. Show matching packages before the supporting diagrams.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 03</span><h3>Can visitors request a quote and tell it went through?</h3></div>
+          <div><h4>What we found</h4><p>The budget field looked filled in, so people skipped it. Four participants were unsure whether the form had gone through.</p></div>
+          <div><h4>Recommended change</h4><p>Put the form above the meeting scheduler, leave the budget field empty beside a currency label and show a clear confirmation.</p></div>
+        </article>
       </div>
     </section>
-    <section class="case-section">
-      <h2>What I’d test next</h2>
-      <p>Our participants were students working from fictional briefs. I’d ask HR and marketing managers to bring a real brief and talk through their shortlist. I’d listen for the information they still need before they feel ready to request a quote.</p>
+    <section class="case-section" id="next">
+      <h2>How I’d measure impact</h2>
+      <p>I’d invite HR and marketing managers to bring a real brief. With the same time limit on both devices, I’d compare unaided catalogue discovery, correct package selection and confirmed requests.</p>
     </section>
     <a class="next" href="aci.html">Next case study · ACI World</a>
   </main>

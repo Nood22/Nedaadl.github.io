@@ -238,11 +238,18 @@ header { border-bottom: 1px solid var(--line) }
 .switcher { text-align: center; width: 100%; font-size: 15px }
 .switcher legend { margin: 0 auto 12px; font-weight: 600 }
 .switcher input { position: absolute; width: 1px; height: 1px; opacity: 0 }
-.switcher label { display: inline-block; cursor: pointer; padding: 8px 16px; border-radius: 40px; background: white }
+.switcher label { display: inline-block; cursor: pointer; padding: 8px 12px; border-radius: 40px; background: white }
 .switcher input:checked + label { background: var(--ink); color: white }
 .switcher figure { display: none; margin-top: 16px }
-#words:checked ~ .words-panel,#genres:checked ~ .genres-panel { display: block }
-.switcher img { width: 100%; height: clamp(104px,10vw,140px); object-fit: contain }
+#landing:checked ~ .landing-panel,#words:checked ~ .words-panel,#genres:checked ~ .genres-panel { display: block }
+.switcher img { width: 100%; aspect-ratio: 1.6; object-fit: contain; border-radius: 10px }
+.thesis-landing { margin-bottom: 36px }
+.thesis-landing img { border-radius: 18px; width: 100% }
+.thesis-landing a,.landing-panel a { display: block }
+.study-thumbnail { position: relative; display: block; border-radius: 15px; overflow: hidden; background: white }
+.study-thumbnail img { width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top }
+.study-thumbnail span { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; background: var(--ink); color: white; border-radius: 24px; font-size: 14px }
+.study-thumbnail:hover span { color: var(--lime) }
 figcaption { margin-top: 10px; color: var(--muted); font: 500 13px/1.5 var(--mono) }
 .case-section,.focus,.contact { grid-template-columns: .85fr 1.15fr; gap: 9% }
 .study-band { background: #eae4de }
@@ -286,23 +293,6 @@ dt { font-weight: 650 }
 .case-section { padding-block: 52px; border-bottom: 1px solid var(--line); gap: 6% }
 .case-section p + p { margin-top: 18px }
 .case-section h2 + p { margin-top: 20px }
-/* Off the Grid */
-.inquiry-rate {
-  align-self: center;
-  background: white;
-  border-radius: 20px;
-  padding: clamp(18px,3vw,36px);
-}
-.inquiry-rate figcaption { margin: 0 0 20px }
-.inquiry-rate strong { font: 500 26px/1.2 var(--serif); margin-right: 6px }
-.inquiry-rate dl { display: flex; flex-wrap: wrap; gap: 16px 10%; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line) }
-.inquiry-rate dt { font: 500 14px/1.5 var(--mono); color: var(--muted) }
-.inquiry-rate dd { font: 450 clamp(38px,5vw,58px)/1.2 var(--serif); color: var(--ink) }
-.inquiry-rate div:first-child dd { color: var(--berry) }
-.bike-preview { max-width: 1024px; margin: 36px auto 0 }
-.bike-preview a { display: block; cursor: zoom-in }
-.bike-preview img { width: 100% }
-
 /* Study tasks */
 .task-sequence { list-style: none; margin: 0; padding: 0; counter-reset: task }
 .task-sequence li { position: relative; padding-left: 50px; counter-increment: task }
@@ -316,50 +306,6 @@ dt { font-weight: 650 }
   font: 500 15px/1.6 var(--mono);
 }
 .task-sequence strong { display: block }
-.completion,.meal-options {
-  padding: clamp(18px,3vw,32px);
-  border-radius: 20px;
-  background: white;
-  align-self: center;
-}
-.completion figcaption,.meal-options figcaption { margin: 0 0 20px; color: var(--muted) }
-.completion div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap }
-.completion div + div { margin-top: 22px }
-.completion strong { color: var(--berry); white-space: nowrap }
-.completion meter {
-  width: 100%;
-  height: 12px;
-  appearance: none;
-  border: none;
-  border-radius: 6px;
-  background: #eee7ec;
-}
-.completion meter::-webkit-meter-bar { background: #eee7ec; border: none; height: 12px }
-.completion meter::-webkit-meter-optimum-value { background: var(--berry); border-radius: 6px }
-.completion meter::-moz-meter-bar { background: var(--berry); border-radius: 6px }
-.moveo-results { background: white; border-radius: 20px; padding: clamp(14px,2vw,26px); align-self: start }
-.moveo-results table { width: 100%; border-collapse: collapse; font-size: clamp(14px,1.4vw,16px) }
-.moveo-results caption { text-align: left; font-weight: 600; margin-bottom: 16px }
-.moveo-results th,.moveo-results td { border-bottom: 1px solid var(--line); text-align: left; padding: 10px 0 }
-.moveo-results tbody th { font-weight: 400 }
-.moveo-results td,.moveo-results thead th + th { padding-left: 12px; text-align: right; white-space: nowrap }
-.moveo-results td { color: var(--berry); font-weight: 700; font-variant-numeric: tabular-nums }
-.moveo-results p { color: var(--muted); font-size: 14px; margin-top: 16px }
-.meal-options div { padding: 20px; border-radius: 14px; background: #edf0d6 }
-.meal-options div + div { margin-top: 12px; background: #f3e5ed }
-.meal-options h3 { margin-bottom: 8px; font-size: 28px }
-.issue-card {
-  margin-top: 40px;
-  padding: clamp(20px,4vw,46px);
-  border-radius: 20px;
-  background: #f3e5ed;
-  color: var(--ink);
-}
-.issue-card figcaption { margin: 0; color: var(--berry) }
-.issue-card p { margin: 20px 0 26px; font: 450 italic clamp(28px,4vw,48px)/1.12 var(--serif) }
-.issue-card dl { display: flex; flex-wrap: wrap; gap: 20px 9%; border-top: 1px solid #cdb8c4; padding-top: 20px }
-.issue-card dt { font: 500 13px/1.5 var(--mono); color: var(--muted) }
-.issue-card dd { font-size: 22px; font-weight: 600 }
 .examples { margin-top: 36px }
 .examples figure,.product-preview { background: white; border-radius: 20px; padding: clamp(18px,3vw,32px) }
 .examples img { width: 100%; height: 160px; object-fit: contain }
@@ -425,7 +371,7 @@ dt { font-weight: 650 }
   .stats a { font-size: 16px }
   .projects,.recognition-grid,.examples { gap: 20px }
   .thumb { min-height: 0; padding-block: 20px }
-  .switcher img { height: clamp(88px,26vw,150px) }
+  .switcher label { padding: 8px 9px; font-size: 13px }
   .focus,.case-section { gap: 34px }
   .contact { padding: 24px }
   .actions,.about-links,.foot { gap: 14px; font-size: 15px }
@@ -442,6 +388,7 @@ dt { font-weight: 650 }
   .nav { font-size: 12px }
   .project { padding: 15px }
   .switcher { font-size: 14px }
+  .switcher label { padding: 7px 5px; font-size: 12px }
   .testing-projects dd { font-size: 12px }
   .contact { padding: 18px }
 }

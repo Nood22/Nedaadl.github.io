@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>Finding issue 29 at BAnQ Numérique · Neda Adl</title>
-  <meta name="description" content="How 16 people searched Québec’s digital heritage collections in a five-task usability study, and why a journal issue was hard to locate.">
+  <title>BAnQ Numérique · UX research by Neda Adl</title>
+  <meta name="description" content="We gave readers a journal title, a date and an issue number. Even with an exact citation, the right volume was hard to spot in Québec’s digital heritage collection.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,60 +24,86 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case" id="main">
-    <a class="back-link" href="usability.html#banq">← Website UX research</a>
+  <main class="wrap case report" id="main">
+    <a class="back-link" href="usability.html#banq">← All five studies</a>
     <div class="case-intro">
       <span class="micro">BAnQ Numérique · March – April 2023</span>
       <h1>Finding <em>issue 29</em></h1>
-      <p>We gave readers a journal title, a date and an issue number. Why was it still so hard to find the right PDF in Québec’s digital heritage collection?</p>
+      <p>We gave readers a journal title, a date and an issue number. Even with an exact citation, the right volume was hard to spot in Québec’s digital heritage collection.</p>
+      <nav class="actions" aria-label="Study sections">
+        <a href="#results">Results</a><a href="#screens">Website</a><a href="#questions">Research questions</a><a href="#next">Next test</a>
+      </nav>
     </div>
     <dl class="profile-facts" aria-label="Study overview">
       <div><dt>My role</dt><dd>Session planning and moderator protocol</dd></div>
-      <div><dt>Study design</dt><dd>16 participants, five tasks per session</dd></div>
-      <div><dt>Methods</dt><dd>Timed searches, questionnaires and interviews</dd></div>
+      <div><dt>Participants</dt><dd><strong>16</strong> participants, 5 tasks per session</dd></div>
+      <div><dt>Methods</dt><dd>Timed desktop searches, post-task questionnaires and interviews</dd></div>
     </dl>
-    <section class="case-section">
-      <h2>Planning the sessions</h2>
+    <section id="results" class="case-section">
       <div>
-        <p>For our Advanced UX Evaluation course, my team studied how people used the Québec heritage section of <span lang="fr">Bibliothèque et Archives nationales du Québec</span> (BAnQ). We focused on desktop search, filters and the PDF viewer.</p>
-        <p>I mapped out each session and wrote the step-by-step protocol. The script gave moderators a consistent way to introduce the tasks, collect feedback and ask readers where they got stuck.</p>
+        <p class="category">Study results</p>
+        <h2>Which documents were hardest to find?</h2>
+        <p>Readers rated the journal search lowest for ease. A single score for the entire PDF task would have hidden the difference between locating the issue and saving it.</p>
+      </div>
+      <figure class="plot">
+        <figcaption>Ease of finding the document<span>Mean rating · 1 = extremely difficult, 7 = extremely easy</span></figcaption>
+        <ul>
+          <li><span>Journal issue</span><strong>4.19 / 7</strong><div class="bar" aria-hidden="true"><i style="width:59.821%"></i></div></li>
+          <li><span>Maps</span><strong>5.25 / 7</strong><div class="bar" aria-hidden="true"><i style="width:75.000%"></i></div></li>
+          <li><span>Civil registers</span><strong>5.53 / 7</strong><div class="bar" aria-hidden="true"><i style="width:79.048%"></i></div></li>
+          <li><span>Notarial archives</span><strong>6.00 / 7</strong><div class="bar" aria-hidden="true"><i style="width:85.714%"></i></div></li>
+        </ul>
+        <p>16 ratings per task except for civil registers, which had 15. Higher ratings mean readers found the task easier.</p>
+      </figure>
+    </section>
+    <section id="screens" class="study-screens">
+      <p class="category">Website and study area</p>
+      <h2>BAnQ Numérique</h2>
+      <p>The study covered Québec heritage search, filters and the PDF viewer. The homepage shows the current site. The other screens come from the 2023 test plan.</p>
+      <div class="actions"><a href="https://numerique.banq.qc.ca/">Homepage <span aria-hidden="true">↗</span></a> <a href="https://numerique.banq.qc.ca/collections/revues-journaux-quebecois-archives">Periodicals <span aria-hidden="true">↗</span></a> <a href="https://numerique.banq.qc.ca/collections/cartes-et-plans">Maps and plans <span aria-hidden="true">↗</span></a></div>
+      <div class="screens screens-3">
+        <figure>
+          <a class="expand" href="assets/studies/banq.jpg" aria-label="Enlarge BAnQ Numérique homepage and collection search"><img src="assets/studies/banq.jpg" alt="BAnQ Numérique homepage and collection search" loading="lazy"></a>
+          <figcaption>Current homepage</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/studies/banq-filters.png" aria-label="Enlarge Bonaventure civil records filtered to 1816"><img src="assets/studies/banq-filters.png" alt="Bonaventure civil records filtered to 1816" loading="lazy"></a>
+          <figcaption>Search filters · 2023</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/studies/banq-journal.png" aria-label="Enlarge Journal open in the PDF viewer with issues listed on the right"><img src="assets/studies/banq-journal.png" alt="Journal open in the PDF viewer with issues listed on the right" loading="lazy"></a>
+          <figcaption>Journal viewer · 2023</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-section">
-      <div>
-        <h2>Five tasks, one research assignment</h2>
-        <p>We asked participants to imagine they were history students. Everyone began by exploring the site and ended with the journal. We varied the order of the middle three searches to account for practice.</p>
-      </div>
-      <ol class="task-sequence">
-        <li><strong>Explore the collection</strong>Describe what the site offers and how to search it.</li>
-        <li><strong>Locate maps</strong>Find maps and atlases in the <span lang="fr">Fonds Famille Tessier</span> collection.</li>
-        <li><strong>Search civil registers</strong>Find records from 1816 in the judicial district of Bonaventure.</li>
-        <li><strong>Narrow the notarial archives</strong>Use the region, district and notary’s name to find records for Alphonse Poulin.</li>
-        <li><strong>Find and save a journal issue</strong>Locate the exact issue below and save a PDF.</li>
-      </ol>
+      <h2>How we studied it</h2>
+      <div><p>For our Advanced UX Evaluation course, I mapped the session and wrote the moderator’s script. Each reader explored the site, then searched for maps in the Tessier family collection, civil records from 1816 and notarial records for Alphonse Poulin. We varied the order of those three searches.</p><p>Everyone finished by finding and saving the <span lang="fr">Bulletin de l’Autorité des marchés financiers</span>, volume 13, issue 29, dated July 21, 2016. We timed the search and the download separately.</p></div>
     </section>
-    <figure class="issue-card">
-      <figcaption>Task 5 · The citation we gave readers</figcaption>
-      <p lang="fr">Bulletin de l’Autorité des marchés financiers</p>
-      <dl>
-        <div><dt>Volume</dt><dd>13</dd></div>
-        <div><dt>Issue</dt><dd>29</dd></div>
-        <div><dt>Published</dt><dd><time datetime="2016-07-21">21 July 2016</time></dd></div>
-      </dl>
-    </figure>
-    <section class="case-section">
-      <h2>Where readers lost time</h2>
+    <section id="questions" class="evidence">
+      <p class="category">Research questions</p>
+      <h2>Findings and <em>recommendations</em></h2>
       <div>
-        <p>We timed two steps separately. First, could readers locate the issue? Once they had it open, could they save it?</p>
-        <p>Our observations pointed to a problem before the PDF viewer. Readers struggled to spot the right volume in a long list. Dates and volumes appeared in an order they found hard to follow. After a refresh, the page could jump back to the top, forcing readers to find their place again.</p>
+        <article>
+          <div><span class="category">RQ 01</span><h3>How do readers narrow a search?</h3></div>
+          <div><h4>What we found</h4><p>The results lists felt overwhelming. Some readers struggled to use the date field or to tell which filters were active.</p></div>
+          <div><h4>Recommended change</h4><p>Keep active filters together above the results. Show a date example and give each filter a clear removal control.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 02</span><h3>How do readers identify the right issue?</h3></div>
+          <div><h4>What we found</h4><p>Readers scrolled through long lists. Volumes and dates appeared in an order they found hard to follow.</p></div>
+          <div><h4>Recommended change</h4><p>Group issues by year. Put the volume, issue number and publication date on one line.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 03</span><h3>Where do readers lose their place?</h3></div>
+          <div><h4>What we found</h4><p>A refresh could return the page to the top. Readers had to retrace their steps to continue browsing the list.</p></div>
+          <div><h4>Recommended change</h4><p>Preserve the scroll position and highlight the selected issue when readers return from the viewer.</p></div>
+        </article>
       </div>
     </section>
-    <section class="case-section">
-      <h2>What I’d test next</h2>
-      <div>
-        <p>I’d group issues by year, show the volume and issue number beside each date, and keep the reader’s place when the results refresh.</p>
-        <p>To test the change, I’d give readers a different citation and compare how long it takes to open the correct issue, how often they open the wrong one and whether they need help. I’d continue to time the download separately.</p>
-      </div>
+    <section class="case-section" id="next">
+      <h2>How I’d measure impact</h2>
+      <p>I’d give readers a new citation and compare time to open the correct issue, wrong issues opened and requests for help. I’d keep download time separate so an improvement in one step doesn’t mask a problem in the other.</p>
     </section>
     <a class="next" href="offthegrid.html">Next case study · Off the Grid</a>
   </main>

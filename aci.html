@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>ACI World · Finding the next step · Neda Adl</title>
-  <meta name="description" content="A desktop usability study with 14 people across ACI World’s Learning Hub, Intelligence Hub and online store.">
+  <title>ACI World · UX research by Neda Adl</title>
+  <meta name="description" content="Eight of 12 non-members were unsure how to register for a course. The course page offered a button that sounded like a way to ask for help.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,52 +24,81 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case" id="main">
-    <a class="back-link" href="usability.html#aci">← Website UX research</a>
+  <main class="wrap case report" id="main">
+    <a class="back-link" href="usability.html#aci">← All five studies</a>
     <div class="case-intro">
       <span class="micro">ACI World · March – April 2024</span>
       <h1>Would you click <em>“Contact Us”</em> to enroll?</h1>
-      <p>Eight of the 12 non-members in our study were unsure how to register for a course. The course page offered a button that sounded like a way to ask for help.</p>
+      <p>Eight of 12 non-members were unsure how to register for a course. The course page offered a button that sounded like a way to ask for help.</p>
+      <nav class="actions" aria-label="Study sections">
+        <a href="#results">Results</a><a href="#screens">Website</a><a href="#questions">Research questions</a><a href="#next">Next test</a>
+      </nav>
     </div>
     <dl class="profile-facts" aria-label="Study overview">
       <div><dt>My role</dt><dd>UX researcher on a four-person HEC Montréal team</dd></div>
-      <div><dt>Participants</dt><dd>2 ACI members and 12 non-members</dd></div>
-      <div><dt>Methods</dt><dd>Desktop usability tests, questionnaires and interviews</dd></div>
+      <div><dt>Participants</dt><dd><strong>14</strong> people, 2 ACI members and 12 non-members</dd></div>
+      <div><dt>Methods</dt><dd>Desktop task observation, effort and satisfaction ratings, interviews</dd></div>
     </dl>
-    <section class="case-section">
+    <section id="results" class="case-section">
       <div>
-        <h2>One starting point, three destinations</h2>
-        <p>Airports Council International (ACI) wanted to know how easily people could move from its main website to three services. We gave everyone the same tasks and varied their order.</p>
+        <p class="category">Study results</p>
+        <h2>Which services could people reach independently?</h2>
+        <p>All 12 non-members finished checkout without help. Only six enrolled in a course unaided, and five found the analytics dashboard. The two members formed too small a group for a reliable comparison.</p>
       </div>
-      <ol class="task-sequence">
-        <li><strong>Learning Hub</strong>Find and enroll in a course about accessible air travel for passengers with disabilities.</li>
-        <li><strong>Intelligence Hub</strong>Find an interactive dashboard with worldwide airport activity data.</li>
-        <li><strong>Online store</strong>Check out and download a publication on environmental, social and governance practices.</li>
-      </ol>
-    </section>
-    <section class="case-section">
-      <div>
-        <h2>Who finished without help?</h2>
-        <p>We tracked completion and time, then asked about effort and satisfaction. Only two ACI members took part, so I’ve shown the larger group separately. These results describe the 12 non-members in this study.</p>
-      </div>
-      <figure class="completion">
-        <figcaption>Non-members who completed each task unaided</figcaption>
-        <div>Course enrollment <strong>6 of 12</strong><meter min="0" max="12" value="6" aria-label="Course enrollment">6 of 12</meter></div>
-        <div>Dashboard search <strong>5 of 12</strong><meter min="0" max="12" value="5" aria-label="Dashboard search">5 of 12</meter></div>
-        <div>Publication checkout <strong>12 of 12</strong><meter min="0" max="12" value="12" aria-label="Publication checkout">12 of 12</meter></div>
+      <figure class="plot">
+        <figcaption>Non-members completing tasks unaided<span>12 non-members · three tasks per person</span></figcaption>
+        <ul>
+          <li><span>Course enrollment</span><strong>6 of 12</strong><div class="bar" aria-hidden="true"><i style="width:50.000%"></i></div></li>
+          <li><span>Dashboard search</span><strong>5 of 12</strong><div class="bar" aria-hidden="true"><i style="width:41.667%"></i></div></li>
+          <li><span>Publication checkout</span><strong>12 of 12</strong><div class="bar" aria-hidden="true"><i style="width:100.000%"></i></div></li>
+        </ul>
+        <p>The tasks differed in the guidance provided. The store brief named both the publication topic and where to look.</p>
       </figure>
     </section>
-    <section class="case-section">
-      <h2>What the labels promised</h2>
-      <div>
-        <p><strong>Course enrollment.</strong> People looked for an “Enroll” button. We recommended changing “Contact Us” to “Enroll” so the next action would be clear.</p>
-        <p><strong>Dashboard access.</strong> Six of the 12 non-members were unsure which module contained the analytics. Some tried “Analyst” while the dashboard lived under “Executive.” We recommended naming the dashboard directly and replacing “Learn more” with “Access the hub.”</p>
-        <p><strong>Store sign-in.</strong> Everyone in this group finished checkout, yet some thought they had lost their cart when sign-in took them to the homepage. We recommended showing a loading indicator and taking shoppers to “My account” so they could tell that sign-in had worked.</p>
+    <section id="screens" class="study-screens">
+      <p class="category">Website and study area</p>
+      <h2>ACI World</h2>
+      <p>We studied how people moved from Airports Council International’s homepage to training, airport analytics and the publication store. The previews show the current site.</p>
+      <div class="actions"><a href="https://aci.aero/">Homepage <span aria-hidden="true">↗</span></a> <a href="https://aci.aero/programs-and-services/global-training/">Global training <span aria-hidden="true">↗</span></a> <a href="https://aci.aero/programs-and-services/aci-intelligence-hub/">Intelligence Hub <span aria-hidden="true">↗</span></a> <a href="https://store.aci.aero/">Store <span aria-hidden="true">↗</span></a></div>
+      <div class="screens screens-2">
+        <figure>
+          <a class="expand" href="assets/studies/aci.jpg" aria-label="Enlarge ACI World homepage with navigation to airport programmes"><img src="assets/studies/aci.jpg" alt="ACI World homepage with navigation to airport programmes" loading="lazy"></a>
+          <figcaption>Homepage · current</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/studies/aci-training.jpg" aria-label="Enlarge Global airport training courses and programmes"><img src="assets/studies/aci-training.jpg" alt="Global airport training courses and programmes" loading="lazy"></a>
+          <figcaption>Training section · current</figcaption>
+        </figure>
       </div>
     </section>
     <section class="case-section">
-      <h2>How I’d check the change</h2>
-      <p>I’d show new visitors either the original course page or a version with “Enroll.” Before they click, I’d ask what they expect to happen. Then I’d compare how many register without help. That would separate the effect of the label from problems later in sign-in.</p>
+      <h2>How we studied it</h2>
+      <div><p>Everyone completed the same three tasks in different orders. They tried to enroll in an accessible air travel course, find the worldwide airport activity dashboard and purchase a digital publication on environmental, social and governance practices.</p><p>We tracked help and time, collected effort and satisfaction ratings, then asked participants to explain their choices.</p></div>
+    </section>
+    <section id="questions" class="evidence">
+      <p class="category">Research questions</p>
+      <h2>Findings and <em>recommendations</em></h2>
+      <div>
+        <article>
+          <div><span class="category">RQ 01</span><h3>Does the enrollment button describe the next step?</h3></div>
+          <div><h4>What we found</h4><p>People looked for “Enroll.” “Contact Us” sounded like a route to support, even to visitors on the right course page.</p></div>
+          <div><h4>Recommended change</h4><p>Use “Enroll” on the course page and keep support as a separate link.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 02</span><h3>Which module contains global analytics?</h3></div>
+          <div><h4>What we found</h4><p>Six of 12 non-members were unsure which module to use. Some expected “Analyst,” while the dashboard lived under “Executive.”</p></div>
+          <div><h4>Recommended change</h4><p>Name the dashboard directly and change “Learn more” to “Access the hub.”</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 03</span><h3>Does a completed checkout mean everything was clear?</h3></div>
+          <div><h4>What we found</h4><p>Sign-in returned shoppers to the homepage. Some thought their cart had disappeared, even though they eventually finished.</p></div>
+          <div><h4>Recommended change</h4><p>Show a loading state during sign-in and open “My account” once it succeeds. Keep the cart visible.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="case-section" id="next">
+      <h2>How I’d measure impact</h2>
+      <p>I’d compare the original course page with one labeled “Enroll.” I’d ask visitors what they expect before they click, then measure correct first clicks and unaided enrollment separately.</p>
     </section>
     <a class="next" href="cookit.html">Next case study · CookIt</a>
   </main>

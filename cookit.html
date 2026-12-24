@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2ee">
-  <title>CookIt · Choosing a first meal box · Neda Adl</title>
-  <meta name="description" content="A mobile usability study of how 16 first-time customers understood CookIt’s two meal options, subscribed and chose their first box.">
+  <title>CookIt · UX research by Neda Adl</title>
+  <meta name="description" content="All 16 first-time customers subscribed. Some still couldn’t tell whether the box would contain ingredients or a prepared meal.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,59 +24,81 @@
       </nav>
     </div>
   </header>
-  <main class="wrap case" id="main">
-    <a class="back-link" href="usability.html#cookit">← Website UX research</a>
+  <main class="wrap case report" id="main">
+    <a class="back-link" href="usability.html#cookit">← All five studies</a>
     <div class="case-intro">
       <span class="micro">CookIt · January – February 2023</span>
       <h1>What arrives in <em>the box?</em></h1>
-      <p>CookIt offered both ingredients for cooking and prepared meals. My question was whether people could tell the difference after exploring the homepage on a phone.</p>
+      <p>All 16 first-time customers subscribed. Some still couldn’t tell whether the box would contain ingredients or a prepared meal.</p>
+      <nav class="actions" aria-label="Study sections">
+        <a href="#results">Results</a><a href="#screens">Website</a><a href="#questions">Research questions</a><a href="#next">Next test</a>
+      </nav>
     </div>
     <dl class="profile-facts" aria-label="Study overview">
-      <div><dt>My focus</dt><dd>Homepage comprehension and interview analysis</dd></div>
-      <div><dt>Participants</dt><dd>16 first-time CookIt users, 8 with prior meal kit experience</dd></div>
-      <div><dt>Methods</dt><dd>Mobile task observation, interviews and questionnaires</dd></div>
+      <div><dt>My role</dt><dd>Homepage comprehension and interview analysis</dd></div>
+      <div><dt>Participants</dt><dd><strong>16</strong> first-time customers, 8 with prior meal kit experience</dd></div>
+      <div><dt>Methods</dt><dd>Mobile usability tests, task observation, questionnaires and interviews</dd></div>
     </dl>
-    <section class="case-section">
+    <section id="results" class="case-section">
       <div>
-        <h2>From a promo code to a first order</h2>
-        <p>We gave participants a promo code and a reason to plan ahead. They were leaving on vacation and needed the latest available delivery slot. They used a test site with simulated payment details.</p>
+        <p class="category">Study results</p>
+        <h2>Did customers finish their first order?</h2>
+        <p>Fifteen people placed an order. Only six gave the ordering experience a positive satisfaction rating. Watching the final step helped us understand why a completed order could still feel uncertain.</p>
       </div>
-      <ol class="task-sequence">
-        <li><strong>Explore the homepage</strong>Explain what CookIt offers in your own words.</li>
-        <li><strong>Subscribe on a phone</strong>Apply the code for three meals for two people and schedule delivery.</li>
-        <li><strong>Build the first box</strong>Choose three ready-to-cook recipes you’d like to eat and confirm the order.</li>
-      </ol>
-    </section>
-    <section class="case-section">
-      <h2>What people understood</h2>
-      <div>
-        <p>I reviewed how participants described the service before the ordering task gave them clues. We counted an explanation as complete when it identified both meal options. Describing only the meal kit showed partial understanding.</p>
-        <p>Some people could explain both options. Others described food delivery in general or talked only about ingredients. That made me wonder what people inferred from a photo of a finished dish. Would they receive that dish or cook it themselves?</p>
-      </div>
-    </section>
-    <section class="case-section">
-      <h2>Did my order go through?</h2>
-      <div>
-        <p><strong>All 16 participants subscribed, and 15 completed a first order.</strong> The interviews helped explain what those counts missed.</p>
-        <p>Some people found a code already in the promo field and hesitated over whether to replace it. At the last step, people sometimes tapped twice because they couldn’t tell whether the first tap had confirmed the box.</p>
-      </div>
-    </section>
-    <section class="case-section">
-      <div>
-        <h2>What I’d test next</h2>
-        <p>I’d pair each dish with a short description of what arrives. Before asking anyone to subscribe, I’d ask them to describe what they would unpack and what they would still need to do before dinner.</p>
-      </div>
-      <figure class="meal-options">
-        <figcaption>Proposed homepage copy</figcaption>
-        <div>
-          <h3>Ready to <em>cook</em></h3>
-          <p>Unpack the ingredients and follow the recipe to make dinner yourself.</p>
-        </div>
-        <div>
-          <h3>Ready to <em>eat</em></h3>
-          <p>Unpack a prepared meal. The cooking is already done.</p>
-        </div>
+      <figure class="plot">
+        <figcaption>From subscription to first order<span>16 participants · each bar shows a share of the same group</span></figcaption>
+        <ul>
+          <li><span>Subscribed</span><strong>16 of 16</strong><div class="bar" aria-hidden="true"><i style="width:100.000%"></i></div></li>
+          <li><span>Ordered a first box</span><strong>15 of 16</strong><div class="bar" aria-hidden="true"><i style="width:93.750%"></i></div></li>
+          <li><span>Satisfied with ordering</span><strong>6 of 16</strong><div class="bar" aria-hidden="true"><i style="width:37.500%"></i></div></li>
+        </ul>
+        <p>Satisfaction covers all 16 responses, including the person who did not complete an order.</p>
       </figure>
+    </section>
+    <section id="screens" class="study-screens">
+      <p class="category">Website and study area</p>
+      <h2>CookIt</h2>
+      <p>We tested the mobile journey from the homepage to plan selection and the first box. The original project slides show the homepage and plan selector. CookIt now directs visitors to Fresh Prep.</p>
+      <div class="actions"><a href="https://www.freshprep.ca/">Current homepage <span aria-hidden="true">↗</span></a> <a href="https://www.freshprep.ca/menu">Weekly menu <span aria-hidden="true">↗</span></a> <a href="https://blog.freshprep.ca/news/fresh-new-chapter/">CookIt transition <span aria-hidden="true">↗</span></a></div>
+      <div class="screens screens-2">
+        <figure>
+          <a class="expand" href="assets/studies/cookit.png" aria-label="Enlarge CookIt homepage with the hero dish and explanation of the service"><img src="assets/studies/cookit.png" alt="CookIt homepage with the hero dish and explanation of the service" loading="lazy"></a>
+          <figcaption>CookIt homepage</figcaption>
+        </figure>
+        <figure>
+          <a class="expand" href="assets/studies/cookit-plan.png" aria-label="Enlarge Plan selection, servings and promo code"><img src="assets/studies/cookit-plan.png" alt="Plan selection, servings and promo code" loading="lazy"></a>
+          <figcaption>Choose a plan</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>How we studied it</h2>
+      <div><p>We gave everyone a promo code and a scenario. They needed three meals for two people and the latest delivery slot before a vacation. We used a test site and simulated payment details.</p><p>I reviewed how participants described the service before the ordering task gave them clues. We counted an explanation as complete if it identified both meal options. Naming only the meal kit showed partial understanding.</p></div>
+    </section>
+    <section id="questions" class="evidence">
+      <p class="category">Research questions</p>
+      <h2>Findings and <em>recommendations</em></h2>
+      <div>
+        <article>
+          <div><span class="category">RQ 01</span><h3>What do first-time visitors think the service delivers?</h3></div>
+          <div><h4>What we found</h4><p>Some people described ingredients to cook with. Others described food delivery in general. A photo of a finished dish could fit either service.</p></div>
+          <div><h4>Recommended change</h4><p>Pair each photo with a description of what arrives. “Ready to cook” means ingredients and a recipe. “Ready to eat” means a prepared meal.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 02</span><h3>Where does a promo code belong?</h3></div>
+          <div><h4>What we found</h4><p>A code already appeared in the field. People hesitated over whether to keep it or replace it with their own.</p></div>
+          <div><h4>Recommended change</h4><p>Show an applied discount separately from the field for a new code. Update the total as soon as the code takes effect.</p></div>
+        </article>
+        <article>
+          <div><span class="category">RQ 03</span><h3>How do shoppers know the order went through?</h3></div>
+          <div><h4>What we found</h4><p>Some tapped twice because they couldn’t tell whether the first tap had confirmed the box.</p></div>
+          <div><h4>Recommended change</h4><p>Show a pending state after the first tap, then confirm the meals, delivery date and total.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="case-section" id="next">
+      <h2>How I’d measure impact</h2>
+      <p>I’d compare the original and revised pages with first-time shoppers. Before checkout, I’d ask them to explain both options. After checkout, I’d track repeated taps, successful orders and satisfaction separately.</p>
     </section>
     <a class="next" href="banq.html">Next case study · BAnQ Numérique</a>
   </main>
