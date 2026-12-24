@@ -280,6 +280,32 @@ dt { font-weight: 650 }
 .profile-facts dt { color: var(--lime); margin-bottom: 10px }
 .case-section { padding-block: 52px; border-bottom: 1px solid var(--line); gap: 6% }
 .case-section p + p { margin-top: 18px }
+.case-section h2 + p { margin-top: 20px }
+.study-list { margin-top: 48px }
+.task-sequence { list-style: none; margin: 0; padding: 0; counter-reset: task }
+.task-sequence li { position: relative; padding-left: 50px; counter-increment: task }
+.task-sequence li + li { margin-top: 20px }
+.task-sequence li::before {
+  content: counter(task, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  color: var(--berry);
+  font: 500 15px/1.6 var(--mono);
+}
+.task-sequence strong { display: block }
+.issue-card {
+  margin-top: 40px;
+  padding: clamp(20px,4vw,46px);
+  border-radius: 20px;
+  background: #f3e5ed;
+  color: var(--ink);
+}
+.issue-card figcaption { margin: 0; color: var(--berry) }
+.issue-card p { margin: 20px 0 26px; font: 450 italic clamp(28px,4vw,48px)/1.12 var(--serif) }
+.issue-card dl { display: flex; flex-wrap: wrap; gap: 20px 9%; border-top: 1px solid #cdb8c4; padding-top: 20px }
+.issue-card dt { font: 500 13px/1.5 var(--mono); color: var(--muted) }
+.issue-card dd { font-size: 22px; font-weight: 600 }
 .study-list h2 { padding: clamp(22px,4vw,40px); background: var(--ink); color: var(--paper); border-radius: 22px }
 .study-list h2 em { color: var(--lime) }
 .study-list h3 { margin-top: 14px; font-size: clamp(36px,4vw,54px) }
