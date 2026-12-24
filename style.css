@@ -248,6 +248,7 @@ figcaption { margin-top: 10px; color: var(--muted); font: 500 13px/1.5 var(--mon
 .study-band { background: #eae4de }
 .case > .study-band + .study-band { margin-top: 24px }
 .case > #cookit { background: #edf0d6 }
+.case > #offthegrid { background: #dcefe9 }
 .case > #moveo { background: #f3e5ed }
 .case > #aci { background: #e4eaf5 }
 .case-section h2 { font-size: clamp(34px,3.1vw,45px) }
@@ -285,7 +286,24 @@ dt { font-weight: 650 }
 .case-section { padding-block: 52px; border-bottom: 1px solid var(--line); gap: 6% }
 .case-section p + p { margin-top: 18px }
 .case-section h2 + p { margin-top: 20px }
-.study-list { margin-top: 48px }
+/* Off the Grid */
+.inquiry-rate {
+  align-self: center;
+  background: white;
+  border-radius: 20px;
+  padding: clamp(18px,3vw,36px);
+}
+.inquiry-rate figcaption { margin: 0 0 20px }
+.inquiry-rate strong { font: 500 26px/1.2 var(--serif); margin-right: 6px }
+.inquiry-rate dl { display: flex; flex-wrap: wrap; gap: 16px 10%; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line) }
+.inquiry-rate dt { font: 500 14px/1.5 var(--mono); color: var(--muted) }
+.inquiry-rate dd { font: 450 clamp(38px,5vw,58px)/1.2 var(--serif); color: var(--ink) }
+.inquiry-rate div:first-child dd { color: var(--berry) }
+.bike-preview { max-width: 1024px; margin: 36px auto 0 }
+.bike-preview a { display: block; cursor: zoom-in }
+.bike-preview img { width: 100% }
+
+/* Study tasks */
 .task-sequence { list-style: none; margin: 0; padding: 0; counter-reset: task }
 .task-sequence li { position: relative; padding-left: 50px; counter-increment: task }
 .task-sequence li + li { margin-top: 20px }
@@ -342,13 +360,6 @@ dt { font-weight: 650 }
 .issue-card dl { display: flex; flex-wrap: wrap; gap: 20px 9%; border-top: 1px solid #cdb8c4; padding-top: 20px }
 .issue-card dt { font: 500 13px/1.5 var(--mono); color: var(--muted) }
 .issue-card dd { font-size: 22px; font-weight: 600 }
-.study-list h2 { padding: clamp(22px,4vw,40px); background: var(--ink); color: var(--paper); border-radius: 22px }
-.study-list h2 em { color: var(--lime) }
-.study-list h3 { margin-top: 14px; font-size: clamp(36px,4vw,54px) }
-.study-list h4 { margin: 0; color: var(--ink); font: 500 clamp(24px,2.4vw,32px)/1.2 var(--serif) }
-.study-list blockquote { margin: 22px 0; padding: 18px 22px; background: white; border-left: 4px solid var(--berry); border-radius: 0 14px 14px 0 }
-.study-list blockquote span { display: block; color: var(--berry); font: 500 13px/1.5 var(--mono); margin-bottom: 8px }
-.study-list article:target h3 { color: var(--berry) }
 .examples { margin-top: 36px }
 .examples figure,.product-preview { background: white; border-radius: 20px; padding: clamp(18px,3vw,32px) }
 .examples img { width: 100%; height: 160px; object-fit: contain }
